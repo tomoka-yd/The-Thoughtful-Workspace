@@ -7,23 +7,25 @@ import Icon from '../common/Icon.astro';
 ---
 <section class="section" id="about" tabindex="-1">
   <SectionHeading label="02 / My Story" title="About Me" />
-  <div class="about">
-    <figure class="art">
-      <Image src={notebook} alt="" loading="lazy" />
-      <figcaption>イメージイラスト・仮</figcaption>
-    </figure>
-    <div>
-      <p class="subhead">研究現場から、開発へ。</p>
-      <p>{profile.about}</p>
-      <p class="experience">{profile.webExperience}</p>
-      <ul class="rows">
-        {profile.strengths.map(({ icon, title, description }) => (
-          <li>
-            <span class="tile"><Icon name={icon} /></span>
-            <div><strong>{title}</strong><small>{description}</small></div>
-          </li>
-        ))}
-      </ul>
+  <div class="about-container">
+    <div class="about">
+      <figure class="art">
+        <Image src={notebook} alt="" loading="lazy" />
+        <figcaption>イメージイラスト・仮</figcaption>
+      </figure>
+        <div class="about-intro">
+          <p class="subhead">研究現場から、開発へ。</p>
+          <p>{profile.about}</p>
+          <p class="experience">{profile.webExperience}</p>
+        </div>
+        <ul class="rows">
+          {profile.strengths.map(({ icon, title, description }) => (
+            <li>
+              <span class="tile"><Icon name={icon} /></span>
+              <div><strong>{title}</strong><small>{description}</small></div>
+            </li>
+          ))}
+        </ul>
     </div>
   </div>
 </section>

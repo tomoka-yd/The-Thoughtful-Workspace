@@ -8,8 +8,11 @@ import TechTags from '../common/TechTags.astro';
   <div class="skills">
     {skills.map(({ title, description, stack }, index) => (
       <div class="skill">
-        <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-        <div><strong>{title}</strong><small>{description}</small></div>
+        <div class="skill-heading">
+          <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <strong>{title}</strong>
+        </div>
+        <small>{description}</small>
         <TechTags items={stack} />
       </div>
     ))}

@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'Tomoka',
+  name: 'Tomoka Takahashi',
   siteName: 'The Thoughtful Workspace',
   role: 'DEVELOPER',
   statement: ['情報を整理して、', '使いやすい仕組みにする。'],
