@@ -1,10 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import notebook from '../../assets/notebook.svg';
-import { profile } from '../../data/profile';
-import SectionHeading from '../common/SectionHeading.astro';
-import Icon from '../common/Icon.astro';
+import { Image } from "astro:assets";
+import notebook from "../../assets/notebook.svg";
+import { profile } from "../../data/profile";
+import SectionHeading from "../common/SectionHeading.astro";
+import Icon from "../common/Icon.astro";
 ---
+
 <section class="section" id="about" tabindex="-1">
   <SectionHeading label="02 / My Story" title="About Me" />
   <div class="about-container">
@@ -13,22 +14,29 @@ import Icon from '../common/Icon.astro';
         <Image src={notebook} alt="" loading="lazy" />
         <figcaption>イメージイラスト・仮</figcaption>
       </figure>
-        <div class="about-intro">
-          <p class="subhead">研究現場から、開発へ。</p>
-          <p>{profile.about}</p>
-          <p class="experience">{profile.webExperience}</p>
-        </div>
-        <ul class="rows">
-          {profile.strengths.map(({ icon, title, description }) => (
-            <li>
-              <span class="tile"><Icon name={icon} /></span>
-              <div><strong>{title}</strong><small>{description}</small></div>
-            </li>
-          ))}
-        </ul>
+      <div class="about-intro">
+        <p class="subhead">研究現場から、開発へ。</p>
+        <p>{profile.about}</p>
+        <p class="experience">{profile.webExperience}</p>
+      </div>
+      <ul class="rows">
+        {profile.strengths.map(({ icon, title, description }) => (
+          <li>
+            <span class="tile">
+              <Icon name={icon} />
+            </span>
+            <div>
+              <strong>{title}</strong>
+              <small>{description}</small>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
 <style>
-  .experience { margin-block-start: 0.75rem; }
+  .experience {
+    margin-block-start: 0.75rem;
+  }
 </style>
