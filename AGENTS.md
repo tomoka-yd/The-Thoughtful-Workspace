@@ -31,7 +31,7 @@ Codexは本プロジェクトにおける「実装パートナー兼技術アド
 | 配色・余白・寸法・UI仕様 | HANDOFF.md・デザインシステム |
 | 実際の見た目・配置 | Workのデザインプロトタイプ |
 
-- ドキュメントの役割：AGENTS.md＝恒久ルール／README.md＝概要・起動・更新方法／architecture.md＝構成・データの流れ／decision-log.md＝判断理由／implementation-log.md＝実装・検証履歴／backlog.md＝未実装・今後の課題／astro-learning-guide.md＝読解ガイド
+- ドキュメントの役割：AGENTS.md＝恒久ルール／README.md＝概要・起動・更新方法／architecture.md＝構成・データの流れ／decision-log.md＝判断理由／implementation-log.md＝実装・検証履歴／learning-log.md＝自分が学び理解したこと／backlog.md＝未実装・今後の課題／astro-learning-guide.md＝読解ガイド
 - MUST：最新の承認済み仕様を優先する。資料間の矛盾を解消できない場合は、差分・影響範囲・推奨案を提示し、本人の判断を得てから実装する
 - MUST：提案・仕様確定・実装済み・検証済みを区別して扱うこと
 - MUST NOT：未確定の内容を確定済みとして扱うこと
