@@ -1,0 +1,17 @@
+---
+import { skills } from '../../data/skills';
+import SectionHeading from '../common/SectionHeading.astro';
+import TechTags from '../common/TechTags.astro';
+---
+<section class="section" id="skills" tabindex="-1">
+  <SectionHeading label="03 / Toolkit" title="Skills & Tools" />
+  <div class="skills">
+    {skills.map(({ title, description, stack }, index) => (
+      <div class="skill">
+        <span class="num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <div><strong>{title}</strong><small>{description}</small></div>
+        <TechTags items={stack} />
+      </div>
+    ))}
+  </div>
+</section>

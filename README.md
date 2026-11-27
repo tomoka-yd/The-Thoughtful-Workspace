@@ -1,0 +1,54 @@
+# The Thoughtful Workspace
+
+研究職で培った課題発見・情報整理・業務改善の経験と、ソフトウェア開発への取り組みを伝える、Tomokaの転職用個人サイトです。Workで制作したデザインを、Astroのコードを読みながら保守・拡張できる形に移植しました。
+
+## 開発環境
+
+Astro 7.4.13、TypeScript 6.0.3、Astro Check 0.9.12。Node.js 22.23.4 以上と npm 9.6.5 以上が必要です。実装環境は Node.js 26.13.0、npm 11.20.0 です。閲覧中心のサイトなので、AstroでHTMLを静的生成し、作品は Markdown と Content Collections で管理します。フォントは Fontsource のパッケージから自サイトで配信します。
+
+```sh
+npm ci
+npm run dev
+npm run check
+npm run build
+npm run preview
+```
+
+開発は `npm run dev`、本番出力の確認はビルド後に `npm run preview` を実行し、それぞれターミナルに表示されるローカルURLを開きます。
+
+## 主な構成
+
+| パス                                          | 役割                                                     |
+| --------------------------------------------- | -------------------------------------------------------- |
+| `src/pages/`                                  | トップと作品詳細のルーティング                           |
+| `src/layouts/`                                | HTML共通枠とケーススタディ共通枠                         |
+| `src/components/`                             | ナビ、セクション、作品カード、共通UI                     |
+| `src/content.config.ts`、`src/content/works/` | 作品の型とMarkdownデータ                                 |
+| `src/data/`                                   | プロフィール、Skills、Now、連絡先                        |
+| `src/styles/`                                 | トークン、リセット、文字組み、Workから移植したレイアウト |
+| `src/assets/`、`public/`                      | ビルドで処理する画像と公開用ファイル                     |
+| `docs/design/`                                | 統合設計メモとWorkプロトタイプ一式                       |
+
+## 更新方法
+
+- **作品を追加** — `src/content/works/` 内の既存ファイルを参考に、英小文字とハイフンのファイル名でMarkdownを作ります。`order` が表示順、`featured` が代表カード、ファイル名が詳細のURLになります。本文のレベル2見出しが目次に並びます。最後に型チェックとビルドを実行します。
+- **プロフィール・Skills・Now** — `src/data/profile.ts`、`skills.ts`、`now.ts` を編集します。Nowの `updated` は年月（YYYY-MM）、`updatedLabel` は表示文字列です。
+- **作品画像** — 画像を `src/assets/` に入れ、Markdownの `cover` に相対パス、`coverAlt` に画像の内容を記載します。実画像へ差し替えたら `coverCaption` を更新または削除します。Aboutのイラストは `About.astro` の画像importとキャプションを更新します。
+- **外部リンク** — 作品はMarkdownの `demo` と `github`、本人の連絡先は `src/data/links.ts` の `href` に公開先を設定します。Emailには `mailto:` を使用できます。
+
+## 公開に向けて
+
+ルートから配信する静的ホストに `dist/` を配置できます。候補は GitHub Pages（カスタムドメイン等のルート配信）、Cloudflare Pages、Netlify です。公開URL確定後はビルド時に `SITE_URL` を設定し、canonicalとOGPの絶対URLを確認してください。
+
+現在の名前表記は資料に合わせた仮表記です。作品カバーはWorkの仮素材です。LabFlowのMVP・本人とAIの担当実績、LABRIDGEの制作状況、公開画像・外部リンク、正式URLの確認状況は [backlog](docs/backlog.md) に記載しています。
+
+## 引き継ぎ資料
+
+- [設計とデータの流れ](docs/architecture.md)
+- [技術選定・資料間の差分](docs/decision-log.md)
+- [移植と検証記録](docs/implementation-log.md)
+- [Astro学習ガイド](docs/astro-learning-guide.md)
+- [後続ミッション](docs/backlog.md)
+- [Workデザイン引き継ぎ](docs/design/prototype/HANDOFF.md)
+
+Gitの初期ブランチは `main` です。学習時は `learning/astro`、個別機能は `feature/*` を用途に応じて作成できます。

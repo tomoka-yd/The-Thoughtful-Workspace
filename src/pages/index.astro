@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Works from '../components/sections/Works.astro';
+import About from '../components/sections/About.astro';
+import Skills from '../components/sections/Skills.astro';
+import Now from '../components/sections/Now.astro';
+import Links from '../components/sections/Links.astro';
+import Footer from '../components/common/Footer.astro';
+import { profile } from '../data/profile';
+
+// ビルド時に Markdown を読み、frontmatter の order で表示順を決める。
+const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title={profile.siteName} description={profile.introduction}>
+  <Hero />
+  <div class="wrap">
+    <Works {works} />
+    <About />
+    <Skills />
+    <Now />
+    <Links />
+    <Footer />
+  </div>
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { work: CollectionEntry<'works'>; detail?: boolean }
+const { work, detail } = Astro.props;
+const { demo, github, showDemo, featured } = work.data;
+const external = [
+  ...(showDemo ? [{ name: 'Demo', href: demo }] : []),
+  { name: 'GitHub', href: github },
+];
+---
+<div class="actions">
+  {!detail && (
+    <a class="textlink" href={`/works/${work.id}/`} aria-label={`${work.data.title} — ${featured ? 'Case Study' : 'Details'}`}>
+      {featured ? 'Case Study' : 'Details'} <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  )}
+  {external.map(({ name, href }) => href
+    ? <a class="textlink" href={href}>{name} <span class="arrow" aria-hidden="true">↗</span></a>
+    : <span class="pending">{name}<small>（未設定）</small></span>)}
+</div>

@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCover from './ProjectCover.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import TechTags from '../common/TechTags.astro';
+
+interface Props { work: CollectionEntry<'works'> }
+const { work } = Astro.props;
+const { featured, title, category, order, summary, role, stack } = work.data;
+const number = String(order).padStart(2, '0');
+---
+<article class:list={['card', { feature: featured }]}>
+  <ProjectCover {work} />
+  <div class="card-copy">
+    <p class="eyebrow">{featured ? `Featured Project / ${number}` : `${number} / ${category}`}</p>
+    <h3>{title}</h3>
+    <p>{summary}</p>
+    <p class="role">{role}</p>
+    <TechTags items={stack} />
+    <ProjectLinks {work} />
+  </div>
+</article>
+<style>
+  .card-copy { min-inline-size: 0; overflow-wrap: anywhere; }
+</style>

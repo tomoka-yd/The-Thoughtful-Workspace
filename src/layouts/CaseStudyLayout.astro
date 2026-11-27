@@ -1,0 +1,43 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Footer from '../components/common/Footer.astro';
+import ProjectCover from '../components/works/ProjectCover.astro';
+import ProjectLinks from '../components/works/ProjectLinks.astro';
+import TableOfContents from '../components/works/TableOfContents.astro';
+
+interface Props { work: CollectionEntry<'works'>; headings: MarkdownHeading[] }
+const { work, headings } = Astro.props;
+const { title, summary, order, category, stack, type, status, role } = work.data;
+const chapters = headings.filter(({ depth }) => depth === 2);
+---
+<BaseLayout {title} description={summary} caseStudy>
+  <div class="wrap">
+    <header class="case-head">
+      <a class="textlink" href="/#works">← All Works</a>
+      <p class="eyebrow">{String(order).padStart(2, '0')} / {category} / Case Study</p>
+      <h1>{title}</h1>
+      <p class="statement">{summary}</p>
+    </header>
+    <ProjectCover {work} detail />
+    <dl class="case-meta">
+      <div><dt>STACK</dt><dd>{stack.join(' / ')}</dd></div>
+      <div><dt>TYPE</dt><dd>{type}</dd></div>
+      <div><dt>STATUS</dt><dd>{status}</dd></div>
+    </dl>
+    <p class="case-role"><strong>担当範囲</strong> {role}</p>
+    <ProjectLinks {work} detail />
+    <div class="case-grid">
+      <div>
+        {chapters.length > 0 && <TableOfContents headings={chapters} compact />}
+        <article class="case-prose">
+          <slot />
+        </article>
+        <a class="textlink case-return" href="/#works">← All Works</a>
+      </div>
+      {chapters.length > 0 && <TableOfContents headings={chapters} />}
+    </div>
+    <Footer />
+  </div>
+</BaseLayout>

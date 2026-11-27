@@ -1,0 +1,29 @@
+---
+import Icon from '../common/Icon.astro';
+import { links } from '../../data/links';
+
+interface Props { caseStudy: boolean }
+const { caseStudy } = Astro.props;
+const sections = [
+  ['home', 'Home'], ['works', 'Works'], ['about', 'About'],
+  ['skills', 'Skills'], ['now', 'Now'], ['links', 'Links'],
+] as const;
+---
+<nav class="nav" aria-label="サイト内ナビゲーション">
+  {sections.map(([id, label]) => (
+    <a
+      href={`${caseStudy ? '/' : ''}#${id}`}
+      aria-current={id === (caseStudy ? 'works' : 'home') ? 'location' : undefined}
+      data-home-nav={caseStudy ? undefined : ''}
+    >
+      <Icon name={id} />{label}
+    </a>
+  ))}
+</nav>
+<div class="rail-links">
+  {links.map(({ name, icon, href }) => (
+    <a href={href ?? `${caseStudy ? '/' : ''}#links`} aria-label={href ? name : `${name}の掲載状況`}>
+      <Icon name={icon} />
+    </a>
+  ))}
+</div>

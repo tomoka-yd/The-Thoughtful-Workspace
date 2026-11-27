@@ -1,0 +1,28 @@
+---
+const drawings = {
+  home: 'M3 11l9-8 9 8M5 10v11h5v-7h4v7h5V10',
+  works: 'M8 7V4h8v3M3 12h18',
+  about: 'M4 21v-2a8 5 0 0 1 16 0v2Z',
+  skills: 'm3 8 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 18l9 5 9-5',
+  now: 'M4 19 19 4M10 4h9v9M4 11v8h8',
+  links: 'm9 15 6-6M8 17l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1',
+  github: 'M9 20c-4 1-4-2-6-2m12 4v-4c0-1-.3-2-.7-2.5 3-.4 6-1.5 6-6A5 5 0 0 0 19 6c.2-1 .2-2.4-.2-3a8 8 0 0 0-4 1.5 12 12 0 0 0-5.6 0A8 8 0 0 0 5 3c-.4.6-.4 2-.2 3a5 5 0 0 0-1.3 3.5c0 4.5 3 5.6 6 6C9 16 9 17 9 18v4',
+  mail: 'm2 6 10 8 10-8',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  close: 'm5 5 14 14M19 5 5 19',
+  search: 'm15 15 6 6',
+  flask: 'M9 3h6m-5 0v8l-6 8a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-8V3M8 16h8',
+  terminal: 'm6 8 4 4-4 4m7 0h5',
+  book: 'M12 5c-3-3-7-3-10-2v16c3-1 7-1 10 2 3-3 7-3 10-2V3c-3-1-7-1-10 2v16',
+};
+interface Props { name: keyof typeof drawings }
+const { name } = Astro.props;
+---
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+  {name === 'works' && <rect x="3" y="7" width="18" height="13" rx="2" />}
+  {name === 'about' && <circle cx="12" cy="8" r="4" />}
+  {name === 'mail' && <rect x="2" y="5" width="20" height="14" rx="1" />}
+  {name === 'search' && <circle cx="10" cy="10" r="6" />}
+  {name === 'terminal' && <rect x="2" y="4" width="20" height="16" rx="2" />}
+  <path d={drawings[name]} />
+</svg>

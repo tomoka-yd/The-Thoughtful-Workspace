@@ -1,0 +1,15 @@
+---
+import botanical from '../../assets/botanical.svg';
+import { profile } from '../../data/profile';
+---
+<section class="hero" id="home" tabindex="-1" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <p class="eyebrow">From research to development</p>
+    <img class="sprig" src={botanical.src} width={botanical.width} height={botanical.height} alt="" />
+    <h1 id="hero-title" lang="en"><em>Hello,</em><br />I’m {profile.name}.</h1>
+    <p class="statement">{profile.statement[0]}<br />{profile.statement[1]}</p>
+    <p class="lede">{profile.introduction}</p>
+    <a class="btn" href="#works">View Projects <span class="arrow" aria-hidden="true">↗</span></a>
+    <p class="keywords" lang="en">Research × Technology × Usability</p>
+  </div>
+</section>

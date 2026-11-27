@@ -1,0 +1,8 @@
+---
+import { profile } from '../../data/profile';
+interface Props { drawer?: boolean }
+const { drawer } = Astro.props;
+---
+{drawer
+  ? <span class="brand" id="drawer-title">{profile.name}<small>{profile.role}</small></span>
+  : <a class="brand" href="/">{profile.name}<small>{profile.role}</small></a>}

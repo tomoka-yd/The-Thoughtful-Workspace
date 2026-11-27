@@ -1,0 +1,28 @@
+h1,h2,h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.06;
+  color: var(--heading);
+}
+h1 {
+  font-size: clamp(54px,6.2vw,90px);
+  letter-spacing: -.045em;
+}
+h2 {
+  font-size: clamp(38px,4vw,58px);
+  letter-spacing: -.035em;
+}
+h3 {
+  font-size: 32px;
+  letter-spacing: -.02em;
+}
+small,.muted {
+  color: var(--muted);
+}
+.eyebrow {
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: .13em;
+  color: var(--brown-dark);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
