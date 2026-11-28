@@ -50,3 +50,12 @@ CSS Gridで作品カードとケースを配置し、`clamp()` で見出し・�
 - LabFlowはDemo・GitHub、LABRIDGEはWebsite・GitHub、Personal WebsiteはGitHubを公開予定に設定。現行データでは5項目を準備中のテキストとして表示する。
 - 型チェックはエラー・警告・ヒント各0件。本番ビルドはトップとLabFlow詳細の2ページを生成。
 - macOSのChromeで375／768／1024／1440pxを確認。未設定の準備中項目がリンクやTab移動の対象にならないこと、対象外項目の非表示、LabFlow詳細への遷移を確認した。一時データで公開URLを設定し、5項目がリンクに切り替わり遷移することも確認した。実公開先の確認はURL未設定のため対象外。
+
+## 2026-11-28 プロジェクト詳細への再構成
+
+- `ProjectDetailLayout.astro` と `project-detail.css` で詳細を1カラム化した。スタイルの読み込み順と `workspace` レイヤーを引き継いだ。目次コンポーネントと専用CSSを削除し、`current-location.ts` ではトップナビの処理と既存の説明コメントを維持した。
+- `detail: project-detail` から既存の詳細URLを生成する。Worksの導線は「View Project」。ヘッダーにカバー、技術タグ、TYPE・STATUS・ROLE、外部導線を表示し、本文後に「← All Works」を置いた。
+- LabFlowのMarkdownをOverview・Features・Technical Highlightsに再配置し、保留分を `docs/labflow-content-notes.md` に退避した。旧本文の各段落が現行本文または保留メモに原文で残ることを確認した。実スクリーンショットの差し替えは対象外。
+- `npm run check` はエラー・警告・ヒント各0件。`npm run build` でトップとLabFlow詳細の2ページを生成。
+- macOSのChromeで375／616／639／640／768／1024／1440pxを確認。詳細の3見出し・1カラム・ヘッダー情報・準備中の外部導線、About画像、横スクロールの有無、「View Project」と「← All Works」の遷移、戻った後のトップナビの現在地を検証した。375pxでは両ページでTab・Escape・フォーカス復帰を確認し、トップのドロワー内アンカーへのフォーカス移動も確認した。
+- Safari・Firefox・実機での確認は未実施。実際の外部公開先はURL未設定のため検証対象外。

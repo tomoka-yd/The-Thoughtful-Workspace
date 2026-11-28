@@ -6,7 +6,7 @@ interface Props { work: CollectionEntry<'works'>; detail?: boolean }
 const { work, detail = false } = Astro.props;
 const { cover, coverAlt, coverCaption } = work.data;
 ---
-<figure class:list={['art', { 'case-cover': detail }]}>
+<figure class:list={['art', { 'project-cover': detail }]}>
   <Image src={cover} alt={coverAlt} loading={detail ? 'eager' : 'lazy'} />
   {coverCaption && <figcaption>{coverCaption}</figcaption>}
 </figure>

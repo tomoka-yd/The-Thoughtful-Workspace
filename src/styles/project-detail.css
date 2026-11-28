@@ -1,69 +1,69 @@
-/* Case header */
-.case-head {
-  padding: 3.25rem 0 1.875rem;
+/* Project header */
+.project-head {
+  padding-block-start: 3.25rem;
 }
-.case-head .eyebrow {
+.project-head .eyebrow {
   margin-top: var(--space-16);
 }
-.case-head .statement {
+.project-head .statement {
   font-size: var(--text-lead);
   margin-top: var(--space-8);
 }
-.case-head h1 {
+.project-head h1 {
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-/* Case metadata & layout */
-.case-cover {
+/* Project metadata & layout */
+.project-cover {
+  margin-block-start: 1.875rem;
   aspect-ratio: 2.65;
 }
-.case-meta {
+.project-meta {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 1.375rem 0;
   border-bottom: 1px solid var(--rule);
 }
-.case-meta div {
+.project-meta div {
   padding-inline: var(--space-14);
   border-left: 1px solid var(--line);
 }
-.case-meta div:first-child {
+.project-meta div:first-child {
   padding-left: 0;
   border: 0;
 }
-.case-meta dt {
+.project-meta dt {
   font: 500 var(--text-mono)/1.5 var(--mono);
   color: var(--brown-dark);
   letter-spacing: 0.1em;
 }
-.case-meta dd {
+.project-meta dd {
   margin: var(--space-4) 0 0;
   font-size: var(--text-sm);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.case-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 720px) minmax(156px, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.625rem);
+.project-body {
   padding-block: 2rem 2.8125rem;
 }
-.case-role {
-  margin-block-start: 1rem;
-}
-.case-return {
+.project-return {
   margin-block-start: 1rem;
 }
 
-/* Case content */
-.case-prose {
+/* Project content */
+.project-prose {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 
+  /* 本文は読み幅を揃え、単独の画像やコードは必要に応じて広く表示する。 */
+  & > :not(pre, table, p:has(> img:only-child)) {
+    max-inline-size: 45rem;
+  }
+
   & h2 {
     padding-block-start: 1.875rem;
-    font-size: var(--text-case-section);
+    font-size: var(--text-project-section);
     margin-block-end: var(--space-12);
     scroll-margin-block-start: 1rem;
   }
@@ -119,94 +119,36 @@
   }
 }
 
-/* Table of contents */
-.toc {
-  align-self: start;
-  position: sticky;
-  top: 28px;
-  max-height: calc(100dvh - 56px);
-  overflow: auto;
-  border-left: 1px solid var(--rule);
-  padding-left: var(--space-16);
-}
-.toc a {
-  display: block;
-  padding: 0.3125rem 0;
-  font-size: var(--text-note);
-  text-decoration: none;
-}
-.toc a[aria-current] {
-  color: var(--deep);
-  font-weight: 750;
-}
-.toc a:hover {
-  text-decoration: underline;
-}
-.mobile-toc {
-  display: none;
-}
-
-/* Responsive */
-@media (width < 1200px) {
-  .case-grid {
-    display: block;
-  }
-  .toc {
-    display: none;
-  }
-  .mobile-toc {
-    display: block;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-control);
-    padding: 0 var(--space-14);
-    margin-bottom: 1.625rem;
-    background: rgb(255 255 255 / 47%);
-  }
-  .mobile-toc summary {
-    padding: var(--space-10) 0;
-    min-block-size: var(--target-size);
-    color: var(--brown-dark);
-    font-weight: 650;
-  }
-  .mobile-toc a {
-    display: block;
-    min-block-size: var(--target-size);
-    padding: var(--space-8) 0;
-  }
-}
-
 @media (width < 640px) {
-  .case-head {
-    padding: 1.375rem 0 var(--space-15);
+  .project-head {
+    padding-block-start: 1.375rem;
   }
-  .case-head .eyebrow {
+  .project-head .eyebrow {
     margin-top: 0.4375rem;
   }
-  .case-head .statement {
+  .project-head .statement {
     font-size: var(--text-body);
   }
-  .case-cover {
+  .project-cover {
+    margin-block-start: var(--space-15);
     aspect-ratio: 1.62;
   }
-  .case-meta {
+  .project-meta {
     padding: var(--space-14) 0;
   }
-  .case-meta div {
+  .project-meta div {
     padding-inline: var(--space-8);
   }
-  .case-meta dd {
+  .project-meta dd {
     font-size: var(--text-meta);
   }
-  .case-grid {
+  .project-body {
     padding-top: 1.125rem;
   }
-  .mobile-toc summary {
-    text-transform: uppercase;
+  .project-head h1 {
+    font-size: var(--text-project-title-mobile);
   }
-  .case-head h1 {
-    font-size: var(--text-case-title-mobile);
-  }
-  .case-prose h2:not(:first-child) {
+  .project-prose h2:not(:first-child) {
     margin-block-start: 1.5rem;
     padding-block-start: 1.5rem;
   }

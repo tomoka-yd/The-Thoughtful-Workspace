@@ -59,8 +59,8 @@
   --text-display: clamp(3.375rem, 6.2vw, 5.625rem);
   --text-display-mobile: clamp(2.7rem, 14.2vw, 3.3125rem);
   --text-section-title: clamp(2.375rem, 4vw, 3.625rem);
-  --text-case-title-mobile: clamp(2.625rem, 16.8vw, 3.9375rem);
-  --text-case-section: clamp(2.125rem, 3.7vw, 3.125rem);
+  --text-project-title-mobile: clamp(2.625rem, 16.8vw, 3.9375rem);
+  --text-project-section: clamp(2.125rem, 3.7vw, 3.125rem);
   --text-statement: clamp(1.5rem, 2.35vw, 2.125rem);
 
   /* Spacing and controls */
