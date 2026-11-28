@@ -9,6 +9,7 @@ role: 制作方針・掲載内容の整理、デザインの確認
 stack: [Astro, TypeScript, Modern CSS]
 cover: ../../assets/personal.svg
 coverCaption: 画像・仮
+plannedLinks: [github]
 ---
 
 ## Background
