@@ -11,6 +11,7 @@ role: 実験管理アプリの個人開発
 stack: [React, TypeScript, Vite]
 cover: ../../assets/labflow.svg
 coverCaption: 画面イメージ・仮
+plannedLinks: [demo, github]
 ---
 
 ## Background

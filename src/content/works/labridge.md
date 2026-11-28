@@ -9,6 +9,7 @@ role: 採用サイトの情報設計・制作を予定
 stack: [Astro（採用予定）]
 cover: ../../assets/labridge.svg
 coverCaption: 画像・仮
+plannedLinks: [website, github]
 ---
 
 ## Background

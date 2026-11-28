@@ -1,29 +1,52 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from "astro:content";
 
 interface Props {
-  work: CollectionEntry<'works'>;
+  work: CollectionEntry<"works">;
   onDetailPage?: boolean;
 }
 const { work, onDetailPage = false } = Astro.props;
-const { title, detail, demo, website, github } = work.data;
+const { title, detail, demo, website, github, plannedLinks = [] } = work.data;
 
-const links = [
-  !onDetailPage && detail === 'case-study' && {
-    label: 'Case Study',
-    href: `/works/${work.id}/`,
-  },
-  demo && { label: 'Demo', href: demo },
-  website && { label: 'Website', href: website },
-  github && { label: 'GitHub', href: github },
-].filter((link) => !!link);
+const caseStudyHref = !onDetailPage && detail === "case-study" ? `/works/${work.id}/` : undefined;
+
+const externalLinks = [
+  { key: "demo", label: "Demo", href: demo },
+  { key: "website", label: "Website", href: website },
+  { key: "github", label: "GitHub", href: github },
+] as const;
+const visibleExternalLinks = externalLinks.filter(
+  ({ key, href }) => href || plannedLinks.includes(key),
+);
 ---
-{links.length > 0 && (
+
+{(caseStudyHref || visibleExternalLinks.length > 0) && (
   <div class="actions">
-    {links.map(({ label, href }) => (
-      <a class="textlink" href={href} aria-label={`${title} — ${label}`}>
-        {label} <span class="arrow" aria-hidden="true">↗</span>
+    {caseStudyHref && (
+      <a class="textlink" href={caseStudyHref} aria-label={`${title} — Read Case Study`}>
+        Read Case Study{" "}
+        <span class="arrow" aria-hidden="true">
+          ↗
+        </span>
       </a>
-    ))}
+    )}
+    {visibleExternalLinks.map(({ label, href }) =>
+      href ? (
+        <a class="textlink" href={href} aria-label={`${title} — ${label}`}>
+          {label}{" "}
+          <span class="arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      ) : (
+        <span class="pending">{label}（準備中）</span>
+      ),
+    )}
   </div>
 )}
+<style>
+  .pending {
+    color: var(--muted);
+    font-size: var(--text-note);
+  }
+</style>
