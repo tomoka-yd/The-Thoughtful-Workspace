@@ -32,3 +32,10 @@ CSS Gridで作品カードとケースを配置し、`clamp()` で見出し・�
 - `npm run check` はエラー・警告・ヒント各0件。`npm run build` はトップとLabFlow詳細の2ページを生成した。LABRIDGE・Personal Websiteの旧詳細URLはローカルで404を確認した。
 - macOSのChromeで375・768・1024・1440pxのカード表示、横スクロールの有無、LabFlow目次の着地と現在地表示を確認した。375pxでTab、Enter、Escape、フォーカス復帰、ドロワー内のリンクから本文へのフォーカス移動を確認した。
 - Safari・Firefox・実機での検証は未実施。現在は作品外部URLが未設定のため、外部リンクの遷移先の検証は対象外。
+
+## 2026-11-28 ケーススタディCSSの分離（Phase 1）
+
+- `workspace.css` と `global.css` から詳細専用ルールを移し、`case-study.css` を追加した。行数は `workspace.css` 841 → 717、`global.css` 110 → 39、`case-study.css` 203行。移動元2ファイルと移動先の合計は951 → 959行。
+- 前後のCSSを構文解析し、633宣言についてセレクターごとの順序、レイヤー、適用条件、値、`!important` の有無を照合した。
+- macOSのChromeで375／639／640／768／959／960／1024／1199／1200／1440pxのトップ・LabFlow詳細を比較し、対象要素のComputed Stylesと座標が一致した。スクリーンショットは32組中31組でピクセル一致した。375pxのトップの初回撮影では約0.05%のRGB値に差があったが、比較対象のComputed Stylesと座標は一致した。目次の着地・現在地、カードのhoverとfocusの同時成立、Reduced Motion時のドロワー、Tab・Escape・フォーカス復帰も確認した。
+- `npm run check` はエラー・警告・ヒント各0件。`npm run build` はトップとLabFlow詳細の2ページを生成した。Safari・Firefox・実機での前後比較は未実施。

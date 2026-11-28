@@ -21,3 +21,9 @@
 LabFlowのケーススタディを主力の導線とし、LABRIDGEとPersonal Websiteの紹介はトップのカードに集約する。AboutにはWordPressの実務テスト合格を掲載し、LP制作は公開サイトの掲載対象から外す。
 
 動的ルートを継続し、`detail` の `card-only`（既定）と `case-study` で詳細生成とCase Study導線を制御する。代表カードの装飾を表す `featured` は独立させる。Demo・Website・GitHubは該当する公開URLがある場合に表示する。補助作品の既存Markdown本文は編集資料としてソースに保持する。
+
+## 2026-11-28 ケーススタディCSSの分離（Phase 1）
+
+詳細レイアウト・目次・Markdown本文の指定を `case-study.css` に集約し、共通の画像枠、ボタン、ナビゲーションの指定は既存の管理場所に置く。詳細側のスタイルはMarkdownの生成要素にも届くため、既存のグローバルセレクターを使用する。
+
+`global.css` では `workspace.css` に続けて同じ `workspace` レイヤーへ読み込む。共有の `.art` より詳細の `.case-cover` を後に置き、詳細内の基本宣言と画面幅による上書きの順序を引き継ぐ。重複宣言は次段階で個別に判断する。

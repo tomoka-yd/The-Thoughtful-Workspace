@@ -20,7 +20,7 @@ Markdown各章 → render() → headings → TableOfContents → 目次
 
 ## CSSとブラウザでの処理
 
-`global.css` がリセット、トークン、文字組み、ワークスペースのスタイルをレイヤー順に読み込みます。`workspace.css` は元デザインとの対応を追えるようにクラス名と主要寸法を引き継ぎます。Aboutの段落間隔と作品カード内の折り返しは各コンポーネントのスコープ付きCSSです。
+`global.css` がリセット、トークン、文字組み、ワークスペースのスタイルをレイヤー順に読み込みます。`workspace.css` は共通レイアウト、ナビゲーション、トップページ、共有部品を管理します。`case-study.css` は詳細レイアウト、目次、Markdown本文のルールを管理し、`global.css` から同じ `workspace` レイヤー内で読み込みます。Aboutの段落間隔と作品カード内の折り返しは各コンポーネントのスコープ付きCSSです。
 
 `SiteNavigation.astro` の処理済み `<script>` が `drawer.ts` と `current-location.ts` をブラウザへ配信します。前者はネイティブdialogの操作、後者は表示位置に応じた `aria-current` の更新を担当します。JSが無効なモバイルでは `noscript` 内のナビが利用できます。
 
