@@ -21,6 +21,7 @@ const works = defineCollection({
     demo: z.url({ protocol: /^https?$/ }).optional(),
     github: z.url({ protocol: /^https?$/ }).optional(),
     website: z.url({ protocol: /^https?$/ }).optional(),
+    plannedLinks: z.array(z.enum(['demo', 'website', 'github'])).default([]),
   }),
 });
 

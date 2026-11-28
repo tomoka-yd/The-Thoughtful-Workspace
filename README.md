@@ -34,7 +34,7 @@ npm run preview
 - **作品を追加** — `src/content/works/` 内の既存ファイルを参考に、英小文字とハイフンのファイル名でMarkdownを作ります。`order` が表示順、`featured` が代表カード、既定ではカードに掲載されます。ケーススタディを追加する場合は `detail: case-study` を設定します。ファイル名が詳細URLになり、本文のレベル2見出しが目次に並びます。現在のケーススタディはLabFlowです。最後に型チェックとビルドを実行します。
 - **プロフィール・Skills・Now** — `src/data/profile.ts`、`skills.ts`、`now.ts` を編集します。Nowの `updated` は年月（YYYY-MM）、`updatedLabel` は表示文字列です。
 - **作品画像** — 画像を `src/assets/` に入れ、Markdownの `cover` に相対パス、`coverAlt` に画像の内容を記載します。実画像へ差し替えたら `coverCaption` を更新または削除します。Aboutのイラストは `About.astro` の画像importとキャプションを更新します。
-- **外部リンク** — 作品はMarkdownの `demo`（Demo）、`website`（Website）、`github`（GitHub）、本人の連絡先は `src/data/links.ts` の `href` に公開先を設定します。Emailには `mailto:` を使用できます。
+- **外部リンク** — 作品はMarkdownの `demo`（Demo）、`website`（Website）、`github`（GitHub）、公開予定でURLが未確定の場合は `plannedLinks: [demo, github]` のように種別を指定すると「準備中」と表示されます。URLを設定すると公開リンクになり、どちらの指定もなければ非表示です。本人の連絡先は `src/data/links.ts` の `href` に設定します。Emailには `mailto:` を使用できます。
 
 ## 公開に向けて
 
