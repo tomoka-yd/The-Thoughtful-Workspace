@@ -298,11 +298,8 @@ summary:focus-visible {
 /* 幅はカードの内寸。狭い場合は画像と本文を同じ列に置く。 */
 @media (width >= 640px) {
   @container project-card (inline-size >= 28rem) {
-    .card:not(.feature) .card-layout {
-      grid-template-columns: 36% minmax(0, 1fr);
-    }
     .card:not(.feature) .art {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
     }
   }
 }
