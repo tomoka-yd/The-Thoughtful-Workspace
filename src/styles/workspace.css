@@ -380,7 +380,7 @@ summary:focus-visible {
 }
 @container about (inline-size >= 36rem) {
   .about {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
     grid-template-areas:
       "image intro"
       "strengths strengths";
@@ -388,7 +388,7 @@ summary:focus-visible {
 }
 @container about (inline-size >= 56rem) {
   .about {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
     grid-template-areas:
       "image intro"
       "image strengths";
@@ -659,8 +659,7 @@ body:has(dialog[open]) {
   .section > header {
     margin-bottom: var(--space-17);
   }
-  .cards,
-  .about {
+  .cards{
     grid-template-columns: 1fr;
     gap: var(--space-13);
   }
@@ -684,7 +683,7 @@ body:has(dialog[open]) {
     font-size: var(--text-caption);
   }
   .about .art {
-    aspect-ratio: 1.63;
+    aspect-ratio: 1.2/1;
   }
   .skill {
     padding: var(--space-10);
