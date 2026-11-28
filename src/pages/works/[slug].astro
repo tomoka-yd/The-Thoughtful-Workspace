@@ -3,9 +3,9 @@ import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
 
-// slug と Markdown のエントリーを対応づけて、各作品の URL を静的生成する。
+// ケーススタディ対象の作品だけ、Markdown の ID から詳細 URL を静的生成する。
 export const getStaticPaths = (async () => {
-  const works = await getCollection('works');
+  const works = await getCollection('works', ({ data }) => data.detail === 'case-study');
   return works.map((work) => ({ params: { slug: work.id }, props: { work } }));
 }) satisfies GetStaticPaths;
 
