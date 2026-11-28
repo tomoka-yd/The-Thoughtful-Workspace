@@ -10,14 +10,16 @@ const { featured, title, category, order, summary, role, stack } = work.data;
 const number = String(order).padStart(2, '0');
 ---
 <article class:list={['card', { feature: featured }]}>
-  <ProjectCover {work} />
-  <div class="card-copy">
-    <p class="eyebrow">{featured ? `Featured Project / ${number}` : `${number} / ${category}`}</p>
-    <h3>{title}</h3>
-    <p>{summary}</p>
-    <p class="role">{role}</p>
-    <TechTags items={stack} />
-    <ProjectLinks {work} />
+  <div class="card-layout">
+    <ProjectCover {work} />
+    <div class="card-copy">
+      <p class="eyebrow">{featured ? `Featured Project / ${number}` : `${number} / ${category}`}</p>
+      <h3>{title}</h3>
+      <p>{summary}</p>
+      <p class="role">{role}</p>
+      <TechTags items={stack} />
+      <ProjectLinks {work} />
+    </div>
   </div>
 </article>
 <style>
