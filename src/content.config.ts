@@ -9,6 +9,7 @@ const works = defineCollection({
     summary: z.string(),
     order: z.number().int().positive(),
     featured: z.boolean().default(false),
+    detail: z.enum(['card-only', 'case-study']).default('card-only'),
     category: z.enum(['Application', 'Website']),
     type: z.string(),
     status: z.string(),
@@ -19,7 +20,7 @@ const works = defineCollection({
     coverCaption: z.string().optional(),
     demo: z.url({ protocol: /^https?$/ }).optional(),
     github: z.url({ protocol: /^https?$/ }).optional(),
-    showDemo: z.boolean().default(true),
+    website: z.url({ protocol: /^https?$/ }).optional(),
   }),
 });
 

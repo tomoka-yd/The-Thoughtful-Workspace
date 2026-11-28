@@ -27,7 +27,7 @@ const chapters = headings.filter(({ depth }) => depth === 2);
       <div><dt>STATUS</dt><dd>{status}</dd></div>
     </dl>
     <p class="case-role"><strong>担当範囲</strong> {role}</p>
-    <ProjectLinks {work} detail />
+    <ProjectLinks {work} onDetailPage />
     <div class="case-grid">
       <div>
         {chapters.length > 0 && <TableOfContents headings={chapters} compact />}

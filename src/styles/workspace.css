@@ -233,12 +233,6 @@ summary:focus-visible {
   background: var(--pressed);
   color: white;
 }
-.pending {
-  font-size: var(--text-note);
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-}
 .textlink {
   display: inline-flex;
   align-items: center;

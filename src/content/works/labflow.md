@@ -3,6 +3,7 @@ title: LabFlow
 summary: 研究現場のための実験管理アプリ。実験の計画・記録・管理を、シンプルに使いやすく。
 order: 1
 featured: true
+detail: case-study
 category: Application
 type: 個人開発
 status: 開発中

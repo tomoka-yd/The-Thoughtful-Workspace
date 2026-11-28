@@ -1,20 +1,29 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { work: CollectionEntry<'works'>; detail?: boolean }
-const { work, detail } = Astro.props;
-const { demo, github, showDemo, featured } = work.data;
-const external = [
-  ...(showDemo ? [{ name: 'Demo', href: demo }] : []),
-  { name: 'GitHub', href: github },
-];
+
+interface Props {
+  work: CollectionEntry<'works'>;
+  onDetailPage?: boolean;
+}
+const { work, onDetailPage = false } = Astro.props;
+const { title, detail, demo, website, github } = work.data;
+
+const links = [
+  !onDetailPage && detail === 'case-study' && {
+    label: 'Case Study',
+    href: `/works/${work.id}/`,
+  },
+  demo && { label: 'Demo', href: demo },
+  website && { label: 'Website', href: website },
+  github && { label: 'GitHub', href: github },
+].filter((link) => !!link);
 ---
-<div class="actions">
-  {!detail && (
-    <a class="textlink" href={`/works/${work.id}/`} aria-label={`${work.data.title} — ${featured ? 'Case Study' : 'Details'}`}>
-      {featured ? 'Case Study' : 'Details'} <span class="arrow" aria-hidden="true">↗</span>
-    </a>
-  )}
-  {external.map(({ name, href }) => href
-    ? <a class="textlink" href={href}>{name} <span class="arrow" aria-hidden="true">↗</span></a>
-    : <span class="pending">{name}<small>（未設定）</small></span>)}
-</div>
+{links.length > 0 && (
+  <div class="actions">
+    {links.map(({ label, href }) => (
+      <a class="textlink" href={href} aria-label={`${title} — ${label}`}>
+        {label} <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </div>
+)}

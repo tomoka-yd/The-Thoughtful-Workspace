@@ -15,3 +15,9 @@
 | 公開URL | `SITE_URL` 設定時にcanonicalとOGPの絶対URLを出力する。公開先は未確定。 |
 
 共有画像はWorkの植物SVGと配色から作成したサイト共通のPNGです。公開前の差し替え先は `public/social-card.png` です。カード内のスクリーンショットはWork提供素材を継続使用しています。
+
+## 2026-11-28 作品詳細ページの再編
+
+LabFlowのケーススタディを主力の導線とし、LABRIDGEとPersonal Websiteの紹介はトップのカードに集約する。AboutにはWordPressの実務テスト合格を掲載し、LP制作は公開サイトの掲載対象から外す。
+
+動的ルートを継続し、`detail` の `card-only`（既定）と `case-study` で詳細生成とCase Study導線を制御する。代表カードの装飾を表す `featured` は独立させる。Demo・Website・GitHubは該当する公開URLがある場合に表示する。補助作品の既存Markdown本文は編集資料としてソースに保持する。

@@ -2,7 +2,7 @@
 
 ## ページとレイアウト
 
-`src/pages/index.astro` はトップのセクション配置と作品の取得・並べ替えを担当します。`src/pages/works/[slug].astro` は `getStaticPaths()` で作品ごとのパスを作り、`render()` で本文と見出しを取得します。
+`src/pages/index.astro` はトップのセクション配置と作品の取得・並べ替えを担当します。`src/pages/works/[slug].astro` は `getStaticPaths()` で `detail: case-study` の作品だけ詳細パスを作り、`render()` で本文と見出しを取得します。
 
 `BaseLayout.astro` はhead、ナビゲーション、スキップリンク、mainを共有します。`CaseStudyLayout.astro` は作品のタイトル、画像、メタ情報、目次を組み立て、本文をslotで受け取ります。
 
@@ -26,4 +26,4 @@ Markdown各章 → render() → headings → TableOfContents → 目次
 
 ## SSG
 
-`npm run build` でContent Collectionsのスキーマを検証し、トップと作品詳細のHTML、CSS、ブラウザ用スクリプト、画像、フォントを `dist/` に出力します。設計資料と元プロトタイプは `docs/` に収録しています。
+`npm run build` でContent Collectionsのスキーマを検証し、トップとLabFlow詳細のHTML、CSS、ブラウザ用スクリプト、画像、フォントを `dist/` に出力します。設計資料と元プロトタイプは `docs/` に収録しています。
