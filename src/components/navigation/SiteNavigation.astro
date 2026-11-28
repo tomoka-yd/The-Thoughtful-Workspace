@@ -2,12 +2,12 @@
 import Brand from './Brand.astro';
 import SiteNav from './SiteNav.astro';
 import Icon from '../common/Icon.astro';
-interface Props { caseStudy: boolean }
-const { caseStudy } = Astro.props;
+interface Props { projectDetail: boolean }
+const { projectDetail } = Astro.props;
 ---
 <aside class="rail">
   <Brand />
-  <SiteNav {caseStudy} />
+  <SiteNav {projectDetail} />
 </aside>
 <header class="bar">
   <Brand />
@@ -16,7 +16,7 @@ const { caseStudy } = Astro.props;
     <Icon name="menu" />
   </button>
 </header>
-<noscript><div class="fallback-nav"><SiteNav {caseStudy} /></div></noscript>
+<noscript><div class="fallback-nav"><SiteNav {projectDetail} /></div></noscript>
 <dialog id="mobile-drawer" aria-labelledby="drawer-title">
   <div class="drawer-top">
     <Brand drawer />
@@ -24,7 +24,7 @@ const { caseStudy } = Astro.props;
       <Icon name="close" />
     </button>
   </div>
-  <SiteNav {caseStudy} />
+  <SiteNav {projectDetail} />
 </dialog>
 <script>
   import '../../scripts/drawer';

@@ -8,7 +8,7 @@ interface Props {
 const { work, onDetailPage = false } = Astro.props;
 const { title, detail, demo, website, github, plannedLinks = [] } = work.data;
 
-const caseStudyHref = !onDetailPage && detail === "case-study" ? `/works/${work.id}/` : undefined;
+const projectDetailHref = !onDetailPage && detail === "project-detail" ? `/works/${work.id}/` : undefined;
 
 const externalLinks = [
   { key: "demo", label: "Demo", href: demo },
@@ -20,11 +20,11 @@ const visibleExternalLinks = externalLinks.filter(
 );
 ---
 
-{(caseStudyHref || visibleExternalLinks.length > 0) && (
+{(projectDetailHref || visibleExternalLinks.length > 0) && (
   <div class="actions">
-    {caseStudyHref && (
-      <a class="textlink" href={caseStudyHref} aria-label={`${title} — Read Case Study`}>
-        Read Case Study{" "}
+    {projectDetailHref && (
+      <a class="textlink" href={projectDetailHref} aria-label={`${title} — View Project`}>
+        View Project{" "}
         <span class="arrow" aria-hidden="true">
           ↗
         </span>

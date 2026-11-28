@@ -2,8 +2,8 @@
 import Icon from '../common/Icon.astro';
 import { links } from '../../data/links';
 
-interface Props { caseStudy: boolean }
-const { caseStudy } = Astro.props;
+interface Props { projectDetail: boolean }
+const { projectDetail } = Astro.props;
 const sections = [
   ['home', 'Home'], ['works', 'Works'], ['about', 'About'],
   ['skills', 'Skills'], ['now', 'Now'], ['links', 'Links'],
@@ -12,9 +12,9 @@ const sections = [
 <nav class="nav" aria-label="サイト内ナビゲーション">
   {sections.map(([id, label]) => (
     <a
-      href={`${caseStudy ? '/' : ''}#${id}`}
-      aria-current={id === (caseStudy ? 'works' : 'home') ? 'location' : undefined}
-      data-home-nav={caseStudy ? undefined : ''}
+      href={`${projectDetail ? '/' : ''}#${id}`}
+      aria-current={id === (projectDetail ? 'works' : 'home') ? 'location' : undefined}
+      data-home-nav={projectDetail ? undefined : ''}
     >
       <Icon name={id} />{label}
     </a>
@@ -22,7 +22,7 @@ const sections = [
 </nav>
 <div class="rail-links">
   {links.map(({ name, icon, href }) => (
-    <a href={href ?? `${caseStudy ? '/' : ''}#links`} aria-label={href ? name : `${name}の掲載状況`}>
+    <a href={href ?? `${projectDetail ? '/' : ''}#links`} aria-label={href ? name : `${name}の掲載状況`}>
       <Icon name={icon} />
     </a>
   ))}

@@ -1,17 +1,17 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import ProjectDetailLayout from '../../layouts/ProjectDetailLayout.astro';
 
-// ケーススタディ対象の作品だけ、Markdown の ID から詳細 URL を静的生成する。
+// 詳細紹介を掲載する作品だけ、Markdown の ID から詳細 URL を静的生成する。
 export const getStaticPaths = (async () => {
-  const works = await getCollection('works', ({ data }) => data.detail === 'case-study');
+  const works = await getCollection('works', ({ data }) => data.detail === 'project-detail');
   return works.map((work) => ({ params: { slug: work.id }, props: { work } }));
 }) satisfies GetStaticPaths;
 
 const { work } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
-const { Content, headings } = await render(work);
+const { Content } = await render(work);
 ---
-<CaseStudyLayout {work} {headings}>
+<ProjectDetailLayout {work}>
   <Content />
-</CaseStudyLayout>
+</ProjectDetailLayout>

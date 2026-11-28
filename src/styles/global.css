@@ -3,7 +3,7 @@
 @import './tokens.css' layer(tokens);
 @import './typography.css' layer(typography);
 @import './workspace.css' layer(workspace);
-@import './case-study.css' layer(workspace);
+@import './project-detail.css' layer(workspace);
 
 @layer workspace {
   .rail-links a {

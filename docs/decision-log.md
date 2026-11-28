@@ -30,3 +30,9 @@ LabFlowのケーススタディを主力の導線とし、LABRIDGEとPersonal We
 ## 2026-11-28 作品外部リンクの公開状態
 
 作品データの既存URLフィールドを公開済みのリンクに使う。URLが未設定で `plannedLinks` に種別があれば「準備中」、両方の指定がなければ非表示になる。公開時は既存のURLフィールドに公開先を設定する。準備中の表示には `span` を使用し、ケーススタディの内部リンクは従来どおり `detail` で判定する。
+
+## 2026-11-28 プロジェクト詳細への再構成
+
+LabFlowの詳細をOverview、Features、Technical Highlightsの3セクションに再構成する。他の作品でも利用できるよう `detail: project-detail` と `ProjectDetailLayout` を使用し、URLは `/works/labflow/` を維持する。本文は1カラムで読み幅を45remに抑え、単独画像・コード・表は利用可能な幅を使う。技術タグとTYPE・STATUS・ROLEは作品データから表示する。
+
+目次を廃止し、現在地判定はトップナビに使用する。既存本文で未確定の掲載予定メモ、Challenges、Development Process、Roadmapは [掲載保留メモ](labflow-content-notes.md) に退避した。実画面の提供後にFeaturesの画像を追加できる。
