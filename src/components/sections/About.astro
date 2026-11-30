@@ -1,6 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import notebook from "../../assets/notebook.svg";
+// import { Image } from "astro:assets";
+// import notebook from "../../assets/notebook.svg";
 import { profile } from "../../data/profile";
 import SectionHeading from "../common/SectionHeading.astro";
 import Icon from "../common/Icon.astro";
@@ -10,14 +10,21 @@ import Icon from "../common/Icon.astro";
   <SectionHeading label="02 / My Story" title="About Me" />
   <div class="about-container">
     <div class="about">
-      <figure class="art">
+      <!-- <figure class="art">
         <Image src={notebook} alt="" loading="lazy" />
         <figcaption>イメージイラスト・仮</figcaption>
-      </figure>
+      </figure> -->
       <div class="about-intro">
         <p class="subhead">研究現場から、開発へ。</p>
-        <p>{profile.about}</p>
-        <p class="experience">{profile.webExperience}</p>
+        <div>
+          <p>{profile.about1}</p>
+          <p>{profile.about2}</p>
+        </div>
+        <p>{profile.reason}</p>
+        <div>
+          <p>{profile.webExperience1}</p>
+          <p>{profile.webExperience2}</p>
+        </div>
       </div>
       <ul class="rows">
         {profile.strengths.map(({ icon, title, description }) => (

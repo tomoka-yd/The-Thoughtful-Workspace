@@ -266,13 +266,13 @@ summary:focus-visible {
   align-items: start;
   gap: var(--space-14);
 }
-.card .art {
+/* .card .art {
   inline-size: 100%;
   aspect-ratio: 400 / 260;
 }
 .card.feature .art {
   aspect-ratio: 16 / 10;
-}
+} */
 .card h3 {
   margin-bottom: var(--space-8);
 }
@@ -371,6 +371,17 @@ summary:focus-visible {
 .about {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-27);
+  align-items: center;
+}
+/* @container about (width >= 50rem) {
+  .about {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+} */
+/* .about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "image"
     "intro"
@@ -393,21 +404,24 @@ summary:focus-visible {
       "image intro"
       "image strengths";
   }
-}
-.about-intro {
-  grid-area: intro;
-}
-.about .art {
+} */
+/* .about .art {
   grid-area: image;
   aspect-ratio: 1.16;
+} */
+/* .about .rows {
+  grid-area: strengths;
+  } */
+.about-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  /* grid-area: intro; */
 }
 .subhead {
   font-weight: 750;
   font-size: var(--text-subhead);
   margin-bottom: var(--space-6);
-}
-.about .rows {
-  grid-area: strengths;
 }
 .rows {
   list-style: none;
@@ -420,6 +434,19 @@ summary:focus-visible {
   align-items: center;
   padding: var(--space-10) 0;
   border-top: 1px solid var(--line);
+}
+@container about (width >= 60rem) {
+  .rows {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-27);
+    align-items: start;
+  }
+
+  .rows li {
+    flex-direction: column;
+    align-items: start;
+  }
 }
 .rows strong,
 .rows small {
