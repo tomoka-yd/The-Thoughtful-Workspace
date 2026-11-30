@@ -8,7 +8,7 @@ interface Props {
 const { work, onDetailPage = false } = Astro.props;
 const { title, detail, demo, website, github, plannedLinks = [] } = work.data;
 
-const projectDetailHref = !onDetailPage && detail === "project-detail" ? `/works/${work.id}/` : undefined;
+const projectDetailHref = !onDetailPage && detail === "project-detail" ? `${import.meta.env.BASE_URL}works/${work.id}/` : undefined;
 
 const externalLinks = [
   { key: "demo", label: "Demo", href: demo },

@@ -5,4 +5,4 @@ const { drawer } = Astro.props;
 ---
 {drawer
   ? <span class="brand" id="drawer-title">{profile.name}<small>{profile.role}</small></span>
-  : <a class="brand" href="/">{profile.name}<small>{profile.role}</small></a>}
+  : <a class="brand" href={import.meta.env.BASE_URL}>{profile.name}<small>{profile.role}</small></a>}

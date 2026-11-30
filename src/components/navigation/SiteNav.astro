@@ -12,7 +12,7 @@ const sections = [
 <nav class="nav" aria-label="サイト内ナビゲーション">
   {sections.map(([id, label]) => (
     <a
-      href={`${projectDetail ? '/' : ''}#${id}`}
+      href={`${projectDetail ? import.meta.env.BASE_URL : ''}#${id}`}
       aria-current={id === (projectDetail ? 'works' : 'home') ? 'location' : undefined}
       data-home-nav={projectDetail ? undefined : ''}
     >
@@ -22,7 +22,7 @@ const sections = [
 </nav>
 <div class="rail-links">
   {links.map(({ name, icon, href }) => (
-    <a href={href ?? `${projectDetail ? '/' : ''}#links`} aria-label={href ? name : `${name}の掲載状況`}>
+    <a href={href ?? `${projectDetail ? import.meta.env.BASE_URL : ''}#links`} aria-label={href ? name : `${name}の掲載状況`}>
       <Icon name={icon} />
     </a>
   ))}

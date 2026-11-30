@@ -36,3 +36,9 @@ LabFlowのケーススタディを主力の導線とし、LABRIDGEとPersonal We
 LabFlowの詳細をOverview、Features、Technical Highlightsの3セクションに再構成する。他の作品でも利用できるよう `detail: project-detail` と `ProjectDetailLayout` を使用し、URLは `/works/labflow/` を維持する。本文は1カラムで読み幅を45remに抑え、単独画像・コード・表は利用可能な幅を使う。技術タグとTYPE・STATUS・ROLEは作品データから表示する。
 
 目次を廃止し、現在地判定はトップナビに使用する。既存本文で未確定の掲載予定メモ、Challenges、Development Process、Roadmapは [掲載保留メモ](labflow-content-notes.md) に退避した。実画面の提供後にFeaturesの画像を追加できる。
+
+## 2026-11-30 GitHub Pagesの仮公開
+
+Astroの静的生成を活かし、GitHub Pagesに `dist/` を配信する。GitHub Actionsでロックファイルから依存関係を再現し、型チェックとビルドを通過した成果物だけをデプロイする。公式のGitHub Pages Actionsを使い、ビルド工程を個別ステップとして実行する。ビルド用Node.jsはローカルで検証した26.13.0に固定する。
+
+公開先の `SITE_URL` と `BASE_PATH` は手動設定を引き継ぎ、ワークフローの環境変数に集約する。Pages Actionはサイト情報の取得・成果物の公開に使い、フレームワークによる設定の自動書き換えは使わない。通常開発ではルート、GitHub Pagesではリポジトリのサブパス、独自ドメインのルート配信へ移る場合は環境変数で切り替える。

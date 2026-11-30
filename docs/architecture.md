@@ -26,3 +26,15 @@ Markdown本文 → render() → Content → slot → 詳細ページのHTML
 ## SSG
 
 `npm run build` でContent Collectionsのスキーマを検証し、トップとLabFlow詳細のHTML、CSS、ブラウザ用スクリプト、画像、フォントを `dist/` に出力します。設計資料と元プロトタイプは `docs/` に収録しています。
+
+## GitHub Pagesへの配信
+
+`main` のpushまたは手動実行でGitHub Actionsが起動し、静的ファイルをGitHub Pagesに渡します。
+
+```text
+ソース取得 → npm ci → 型チェック → Astro SSG → dist/ をアップロード
+                                                       ↓
+                                         GitHub Pagesへデプロイ
+```
+
+公開時の `SITE_URL` と `BASE_PATH` はワークフローからAstroへ渡します。明示的な内部リンクと `public/` の素材URLは `import.meta.env.BASE_URL` を起点に組み立てます。ページ内アンカーと外部URLはそのまま使います。ローカルの画像import・`astro:assets`・CSSの相対 `url()` はAstroとViteの出力に任せます。canonicalと `og:url` は生成ページのパス、`og:image` はベース付きの公開画像パスをサイトURLと組み合わせます。

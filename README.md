@@ -36,9 +36,34 @@ npm run preview
 - **作品画像** — 画像を `src/assets/` に入れ、Markdownの `cover` に相対パス、`coverAlt` に画像の内容を記載します。実画像へ差し替えたら `coverCaption` を更新または削除します。Aboutのイラストは `About.astro` の画像importとキャプションを更新します。
 - **外部リンク** — 作品はMarkdownの `demo`（Demo）、`website`（Website）、`github`（GitHub）、公開予定でURLが未確定の場合は `plannedLinks: [demo, github]` のように種別を指定すると「準備中」と表示されます。URLを設定すると公開リンクになり、どちらの指定もなければ非表示です。本人の連絡先は `src/data/links.ts` の `href` に設定します。Emailには `mailto:` を使用できます。
 
-## 公開に向けて
+## GitHub Pagesへの仮公開
 
-ルートから配信する静的ホストに `dist/` を配置できます。候補は GitHub Pages（カスタムドメイン等のルート配信）、Cloudflare Pages、Netlify です。公開URL確定後はビルド時に `SITE_URL` を設定し、canonicalとOGPの絶対URLを確認してください。
+公開予定先は [The Thoughtful Workspace](https://tomoka-yd.github.io/The-Thoughtful-Workspace/) です。GitHubの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選択します。設定後、変更を確認して `main` へコミット・pushすると、自動で **Deploy to GitHub Pages** が実行されます。再実行するときは **Actions → Deploy to GitHub Pages → Run workflow** で `main` を選択します。デプロイは `main` の実行に限ります。
+
+ワークフローは次の2ジョブで構成します。
+
+1. **build** — ソースを取得し、Node.js 26.13.0 をセットアップします。Pages情報を取得し、`npm ci` でロックファイルどおりに依存関係を入れ、`npm run check`、`npm run build` を実行します。成功した `dist/` を次のジョブに渡す成果物としてアップロードします。
+2. **deploy** — buildの成功を待ち、Pagesへの書き込み権限とOIDCトークンの発行権限を使って成果物を公開します。完了後はActionsの実行結果に表示される公開URLを開きます。
+
+### 環境変数とローカル確認
+
+| 変数 | GitHub Pages | ローカル既定 |
+| --- | --- | --- |
+| `SITE_URL` | `https://tomoka-yd.github.io` | 未設定 |
+| `BASE_PATH` | `/The-Thoughtful-Workspace` | `/` |
+
+`SITE_URL` はホストのURL、`BASE_PATH` はサイトを置くパスです。通常の開発では設定不要です。デプロイ設定と同じサブパスを使う場合は、ビルドとプレビューの両方に環境変数を渡します。
+
+```sh
+export SITE_URL=https://tomoka-yd.github.io
+export BASE_PATH=/The-Thoughtful-Workspace
+npm run build
+npm run preview
+```
+
+プレビューは表示されたローカルポートの `/The-Thoughtful-Workspace/` を開きます。確認後は `unset SITE_URL BASE_PATH` で通常のルート開発に戻せます。独自ドメインのルートに移すなら、GitHub Pages側で独自ドメインを設定し、ワークフローの `SITE_URL` をそのオリジン、`BASE_PATH` を `/` に変更します。
+
+公開後はトップとLabFlow詳細の直接アクセス、往復リンク、モバイルナビ、画像・favicon、canonicalとOGP画像のURLを確認します。[GitHub Pagesのカスタムワークフロー](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [AstroのGitHub Pagesガイド](https://docs.astro.build/en/guides/deploy/github/)
 
 現在の名前表記は資料に合わせた仮表記です。作品カバーはWorkの仮素材です。LabFlowのMVP・本人とAIの担当実績、LABRIDGEの制作状況、公開画像・外部リンク、正式URLの確認状況は [backlog](docs/backlog.md) に記載しています。
 
