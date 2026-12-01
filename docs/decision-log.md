@@ -42,3 +42,7 @@ LabFlowの詳細をOverview、Features、Technical Highlightsの3セクション
 Astroの静的生成を活かし、GitHub Pagesに `dist/` を配信する。GitHub Actionsでロックファイルから依存関係を再現し、型チェックとビルドを通過した成果物だけをデプロイする。公式のGitHub Pages Actionsを使い、ビルド工程を個別ステップとして実行する。ビルド用Node.jsはローカルで検証した26.13.0に固定する。
 
 公開先の `SITE_URL` と `BASE_PATH` は手動設定を引き継ぎ、ワークフローの環境変数に集約する。Pages Actionはサイト情報の取得・成果物の公開に使い、フレームワークによる設定の自動書き換えは使わない。通常開発ではルート、GitHub Pagesではリポジトリのサブパス、独自ドメインのルート配信へ移る場合は環境変数で切り替える。
+
+## 2026-12-01 仮公開後のWorks画像と掲載情報
+
+3作品で同じPCのSVGフレームを使用する。LabFlowとLABRIDGEは制作状況を表示し、Personal Websiteは公開中のHomeをPCとスマートフォンの幅で撮影してフレーム内に配置する。各ファイルは既存の `cover` で指定し、画面素材が揃った時点でファイルを交換できる。Personal Websiteの開発方法は任意の `developmentMethod` で管理する。Linksには公開プロフィールへの2リンクを配置する。

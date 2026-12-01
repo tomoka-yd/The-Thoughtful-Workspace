@@ -14,6 +14,7 @@ const works = defineCollection({
     type: z.string(),
     status: z.string(),
     role: z.string(),
+    developmentMethod: z.string().optional(),
     stack: z.array(z.string()).min(1),
     cover: image(),
     coverAlt: z.string().default(''),

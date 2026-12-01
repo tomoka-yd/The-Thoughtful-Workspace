@@ -6,7 +6,7 @@ import TechTags from '../common/TechTags.astro';
 
 interface Props { work: CollectionEntry<'works'> }
 const { work } = Astro.props;
-const { featured, title, category, order, summary, role, stack } = work.data;
+const { featured, title, category, order, summary, role, developmentMethod, stack } = work.data;
 const number = String(order).padStart(2, '0');
 ---
 <article class:list={['card', { feature: featured }]}>
@@ -17,6 +17,7 @@ const number = String(order).padStart(2, '0');
       <h3>{title}</h3>
       <p>{summary}</p>
       <p class="role">{role}</p>
+      {developmentMethod && <p class="role">開発方法：{developmentMethod}</p>}
       <TechTags items={stack} />
       <ProjectLinks {work} />
     </div>

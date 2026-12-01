@@ -1,15 +1,16 @@
 ---
 title: Personal Website
-summary: 研究経験とソフトウェア開発の取り組みを伝える個人サイト。
+summary: 研究経験と開発活動を伝える個人ポートフォリオサイト。生成AIを活用した新しい開発手法の実践にも取り組みました。
 order: 3
 category: Website
 type: 個人サイト
 status: 初期実装
-role: 制作方針・掲載内容の整理、デザインの確認
-stack: [Astro, TypeScript, Modern CSS]
-cover: ../../assets/personal.svg
-coverCaption: 画像・仮
-plannedLinks: [github]
+role: 制作方針・掲載内容の決定、UI調整、部分的なコード修正、動作確認
+developmentMethod: 生成AIを主体とした開発
+stack: [Astro, TypeScript, Modern CSS, GitHub Actions]
+cover: ../../assets/personal-website-device.svg
+coverAlt: 公開サイトのトップページをPCとスマートフォンで表示したモックアップ
+github: https://github.com/tomoka-yd/The-Thoughtful-Workspace
 ---
 
 ## Background
