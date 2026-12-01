@@ -7,8 +7,8 @@ type: コンセプト制作
 status: 計画中
 role: 採用サイトの情報設計・制作を予定
 stack: [Astro（採用予定）]
-cover: ../../assets/labridge.svg
-coverCaption: 画像・仮
+cover: ../../assets/labridge-device.svg
+coverAlt: LABRIDGEの制作予定を示すPCモックアップ
 plannedLinks: [website, github]
 ---
 

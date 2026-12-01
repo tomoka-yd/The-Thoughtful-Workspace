@@ -6,6 +6,6 @@ interface Contact {
 }
 
 export const links: Contact[] = [
-  { icon: 'github', name: 'GitHub', description: 'ソースコードと制作物' },
-  { icon: 'about', name: 'Wantedly', description: 'プロフィールと経歴' },
+  { icon: 'github', name: 'GitHub', description: 'ソースコードと制作物', href: 'https://github.com/tomoka-yd' },
+  { icon: 'about', name: 'Wantedly', description: 'プロフィールと経歴', href: 'https://www.wantedly.com/id/ttomoka_cyan' },
 ];

@@ -68,3 +68,10 @@ CSS Gridで作品カードとケースを配置し、`clamp()` で見出し・�
 - Astro 7.4.13、Node.js 26.13.0、npm 11.20.0で検証した。`npm run check` はエラー・警告・ヒント各0件。ルートとPages用の両ビルドでトップとLabFlow詳細の2ページを生成した。
 - Chromeで通常の `npm run dev` とPagesのサブパスを再現した静的配信を、375／768／1024／1440pxで確認した。詳細の直接アクセスと行き来、デスクトップナビ、モバイルドロワーとEscape・フォーカス復帰、アンカー、現在地、素材、canonical・OGPを確認した。意図しないHTTPエラー、コンソールエラー、横スクロールは検出されなかった。
 - GitHub上のActions実行、公開後確認、Safari・Firefox・実機は未実施。今回の作業は公開前のローカル準備まで。
+
+## 2026-12-01 仮公開後改善 Phase 1
+
+- `chore/update-works-card` の `c09734b` から作業。本人が追加したGitHub Actionsタグと、既に削除済みのEmail行を維持した。
+- LabFlowとLABRIDGEの仮図版を制作状況のデバイスSVGに変更した。Personal Websiteは公開中のHomeをChromeで1440×810と375×760で取得し、縮小した画面をPC・スマートフォンのSVG内に配置した。比較用のShotmint画像は今回の入力から確認できなかった。 その後、スマートフォン側のみ、更新済みのLabFlow図版が見えるローカルビルドのHomeを375×875で撮影して差し替えた。PC側の撮影素材とフレームは維持した。
+- Personal Websiteの説明、担当、開発方法、公開リポジトリへのリンクを更新した。LinksのGitHubとWantedlyを設定した。GitHubリポジトリはAPIで公開状態とPagesの有効化を確認し、Chromeでカードからの遷移を確認した。プロフィール2件もChromeでHTTP 200を確認した。
+- Astro Checkはエラー・警告・ヒント各0件、ビルドは2ページ。Chromeの375／768／1024／1440pxでWorksの3画像、横スクロール、はみ出し、LabFlow詳細への往復を確認した。About・Skills・Now・LabFlow詳細本文は変更前とテキスト・寸法・確認したComputed Stylesが一致した。Safari・Firefox・実機は未実施。

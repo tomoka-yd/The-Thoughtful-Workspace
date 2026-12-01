@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="390" viewBox="0 0 624 390">
+  <rect width="624" height="390" fill="#ede8e0"/>
+  <circle cx="484" cy="140" r="139" fill="#e2e7d9"/>
+  <path d="M0 310c147-32 311-39 624 0v80H0z" fill="#e5ded3"/>
+  <path d="M34 310h556" stroke="#cabcaa"/>
+  <rect x="102" y="91" width="420" height="211" rx="12" fill="#38332f" stroke="#694e39" stroke-width="2"/>
+  <rect x="112" y="103" width="400" height="184" rx="5" fill="#f7f5f0"/>
+  <path d="M249 156h126" stroke="#cabcaa"/>
+  <text x="312" y="198" text-anchor="middle" font-family="Georgia, serif" font-size="37" fill="#38332f" letter-spacing="3">LABFLOW</text>
+  <text x="312" y="232" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#53684c" letter-spacing="1">In Development</text>
+  <circle cx="312" cy="97" r="1.25" fill="#a5b29d"/>
+  <path d="M91 294h442v5l-17 8H108l-17-8z" fill="#d7cebf" stroke="#856b57" stroke-width="1.5"/>
+  <path d="M288 295h48l-3 4h-42z" fill="#ad9b87"/>
+</svg>

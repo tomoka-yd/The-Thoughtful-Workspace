@@ -9,8 +9,8 @@ type: 個人開発
 status: 開発中
 role: 実験管理アプリの個人開発
 stack: [React, TypeScript, Vite]
-cover: ../../assets/labflow.svg
-coverCaption: 画面イメージ・仮
+cover: ../../assets/labflow-device.svg
+coverAlt: LabFlowの開発中を示すPCモックアップ
 plannedLinks: [demo, github]
 ---
 
