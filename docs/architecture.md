@@ -25,7 +25,7 @@ Markdown本文 → render() → Content → slot → 詳細ページのHTML
 
 ## SSG
 
-`npm run build` でContent Collectionsのスキーマを検証し、トップとLabFlow詳細のHTML、CSS、ブラウザ用スクリプト、画像、フォントを `dist/` に出力します。設計資料と元プロトタイプは `docs/` に収録しています。
+`npm run build` でContent Collectionsのスキーマを検証し、トップ、LabFlow詳細、Personal Website詳細のHTML、CSS、ブラウザ用スクリプト、画像、フォントを `dist/` に出力します。設計資料と元プロトタイプは `docs/` に収録しています。
 
 ## GitHub Pagesへの配信
 

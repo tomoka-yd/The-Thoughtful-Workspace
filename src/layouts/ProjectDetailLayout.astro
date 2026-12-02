@@ -1,28 +1,54 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import BaseLayout from './BaseLayout.astro';
-import Footer from '../components/common/Footer.astro';
-import TechTags from '../components/common/TechTags.astro';
-import ProjectCover from '../components/works/ProjectCover.astro';
-import ProjectLinks from '../components/works/ProjectLinks.astro';
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import Footer from "../components/common/Footer.astro";
+import TechTags from "../components/common/TechTags.astro";
+import ProjectCover from "../components/works/ProjectCover.astro";
+import ProjectLinks from "../components/works/ProjectLinks.astro";
 
-interface Props { work: CollectionEntry<'works'> }
+interface Props {
+  work: CollectionEntry<"works">;
+}
 const { work } = Astro.props;
-const { title, summary, order, category, stack, type, status, role } = work.data;
+const { title, summary, order, category, stack, type, status, role, roleItems } = work.data;
 ---
+
 <BaseLayout {title} description={summary} projectDetail>
   <div class="wrap">
     <header class="project-head">
-      <a class="textlink" href={`${import.meta.env.BASE_URL}#works`}>← All Works</a>
-      <p class="eyebrow">{String(order).padStart(2, '0')} / {category} / Project Detail</p>
+      <a class="textlink" href={`${import.meta.env.BASE_URL}#works`}>
+        ← All Works
+      </a>
+      <p class="eyebrow">
+        {String(order).padStart(2, "0")} / {category} / Project Detail
+      </p>
       <h1>{title}</h1>
       <p class="statement">{summary}</p>
       <ProjectCover {work} detail />
       <TechTags items={stack} />
       <dl class="project-meta">
-        <div><dt>TYPE</dt><dd>{type}</dd></div>
-        <div><dt>STATUS</dt><dd>{status}</dd></div>
-        <div><dt>ROLE</dt><dd>{role}</dd></div>
+        <div>
+          <dt>TYPE</dt>
+          <dd>{type}</dd>
+        </div>
+        <div>
+          <dt>STATUS</dt>
+          <dd>{status}</dd>
+        </div>
+        <div class="project-meta-role">
+          <dt>ROLE</dt>
+          <dd>
+            {roleItems ? (
+              <ul>
+                {roleItems.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              role
+            )}
+          </dd>
+        </div>
       </dl>
       <ProjectLinks {work} onDetailPage />
     </header>
@@ -30,7 +56,9 @@ const { title, summary, order, category, stack, type, status, role } = work.data
       <article class="project-prose">
         <slot />
       </article>
-      <a class="textlink project-return" href={`${import.meta.env.BASE_URL}#works`}>← All Works</a>
+      <a class="textlink project-return" href={`${import.meta.env.BASE_URL}#works`}>
+        ← All Works
+      </a>
     </div>
     <Footer />
   </div>
