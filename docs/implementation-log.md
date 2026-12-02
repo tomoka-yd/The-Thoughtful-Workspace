@@ -75,3 +75,33 @@ CSS Gridで作品カードとケースを配置し、`clamp()` で見出し・�
 - LabFlowとLABRIDGEの仮図版を制作状況のデバイスSVGに変更した。Personal Websiteは公開中のHomeをChromeで1440×810と375×760で取得し、縮小した画面をPC・スマートフォンのSVG内に配置した。比較用のShotmint画像は今回の入力から確認できなかった。 その後、スマートフォン側のみ、更新済みのLabFlow図版が見えるローカルビルドのHomeを375×875で撮影して差し替えた。PC側の撮影素材とフレームは維持した。
 - Personal Websiteの説明、担当、開発方法、公開リポジトリへのリンクを更新した。LinksのGitHubとWantedlyを設定した。GitHubリポジトリはAPIで公開状態とPagesの有効化を確認し、Chromeでカードからの遷移を確認した。プロフィール2件もChromeでHTTP 200を確認した。
 - Astro Checkはエラー・警告・ヒント各0件、ビルドは2ページ。Chromeの375／768／1024／1440pxでWorksの3画像、横スクロール、はみ出し、LabFlow詳細への往復を確認した。About・Skills・Now・LabFlow詳細本文は変更前とテキスト・寸法・確認したComputed Stylesが一致した。Safari・Firefox・実機は未実施。
+
+## 2026-12-02 仮公開後改善 Phase 2 — Personal Website 詳細
+
+- Phase 1 のマージ済みコミット `84fe815` を土台とする `feat/personal-website-detail` で作業。本人が追加した `detail: project-detail` で、既存の詳細ルートとカードの View Project が有効になることを確認した。
+- Personal Website の Markdown 本文を Overview／Features／Technical Highlights に整理。開発フローはMarkdownの順序付きリスト、担当範囲は表で掲載した。About の例は `932b829` の前後から配置に関わる CSS のみ抜粋した。
+- Git 履歴・開発記録と指示書を照合し、公開操作の実行者は本文で断定しなかった。ChatGPT と MUSE の個別の担当は本人採用済みの指示書に基づく。
+- Astro Check はエラー・警告・ヒント各0件。静的ビルドは3ページ。変更前後のローカルビルドでは Personal Website 詳細の HTML のみ差分があった。
+- Chrome の375／768／1024／1440pxで、詳細本文・表・コード例の横方向のはみ出しがないこと、カバー画像の読み込み、両作品の View Project／All Works の往復を確認した。詳細の GitHub リンクは遷移先が HTTP 200。Safari・Firefox・実機と再公開後の表示は未確認。
+
+### 詳細ページ共通の本文スタイルと公開担当の追記
+
+- `project-detail.css` の `.project-prose` に、既存トークンを使った見出し・段落・リストの余白と文字組み、表の見出し・セル、コード枠の読みやすさを反映。作品ごとのCSSは不要。本人の確認を受け、初回公開はChatGPTの案内を受けて本人が実行したと追記した。
+- Chromeの375／768／1024／1440pxで、詳細本文と表・コードのはみ出し、両作品の詳細リンクと戻り導線を確認。LabFlowのヘッダー・カバーを含むヘッダー領域、本文幅、戻り導線とフッターの寸法、およびトップのWorks・About・Skills・Nowの寸法を変更前と比較した。375pxの一時的な長いコード例で、枠内のTabフォーカス・フォーカス枠・矢印キーでの横スクロールを確認した。
+- Astro Checkはエラー・警告・ヒント各0件。ビルドは3ページ。Safari・Firefox・実機と再公開後の表示は未確認。
+
+### 詳細ページの区切り・ROLE・担当範囲の調整
+
+- 詳細ページ共通のCSSで h2、h3、段落の間隔に差をつけた。Personal Websiteのh2に日本語の補助ラベルを添え、既存の英語見出しとIDを維持した。コード例は BEFORE／AFTER の日英ラベルを付け、担当範囲の表は既存の文言を使った独立した2つのリストに変更した。
+- 任意の `roleItems` を設け、詳細のみリスト表示に対応した。従来の `role` は一覧表示と詳細のフォールバックに使う。広い画面ではROLEの列を広げ、狭い画面では次の行で全幅を使う。
+- Chromeの375／768／1024／1440pxで、ROLEと担当グループの並び、はみ出し、詳細リンクの往復を確認した。LabFlowはROLEの一文表示を維持し、Worksカードの文言・寸法は変更前と一致した。Astro Checkはエラー・警告・ヒント各0件、ビルドは3ページ。
+
+### ROLE・小見出し・Featuresの調整
+
+- ROLEリストの箇条書き記号を明示し、`roleItems` がない作品の文章表示を維持した。詳細本文のh3に深いグリーンと細い罫線を使い、Markdown内の番号を囲むspanで斜体と明るめの色を適用した。
+- Featuresは項目名と説明を対応させる `dl` としてMarkdown内に記載し、詳細ページ共通のCSSで縦に配置した。実装後、Chromeの375／768／1024／1440pxで箇条書き、小見出しID、Featuresの配置、横方向のはみ出し、LabFlowのROLEとWorks表示を確認した。Astro Checkはエラー・警告・ヒント各0件、ビルドは3ページ。
+
+### Featuresと開発フローの余白・表示調整
+
+- Featuresは項目間の罫線を外して余白で区切った。開発フローは順序付きリストの7項目と文言を維持し、項目名と説明を縦に分け、既存の色で番号と細い縦線を表示した。
+- Chromeの375／768／1024／1440pxで項目の上下配置、罫線と余白、横方向のはみ出し、両詳細ページの往復を確認した。トップの主要4セクションとLabFlowの表示を変更前のビルドと照合。Astro Checkはエラー・警告・ヒント各0件、静的ビルドは3ページ。
