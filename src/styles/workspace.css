@@ -438,6 +438,10 @@ summary:focus-visible {
   padding: var(--space-10) 0;
   border-top: 1px solid var(--line);
 }
+.now .rows li:first-child {
+  padding-block-start: 0;
+  border-top: none;
+}
 @container about (width >= 60rem) {
   .rows {
     display: grid;
