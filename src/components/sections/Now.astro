@@ -1,21 +1,35 @@
 ---
-import botanical from '../../assets/botanical.svg';
-import { now } from '../../data/now';
-import SectionHeading from '../common/SectionHeading.astro';
-import Icon from '../common/Icon.astro';
+import botanical from "../../assets/botanical.svg";
+import { now } from "../../data/now";
+import SectionHeading from "../common/SectionHeading.astro";
+import Icon from "../common/Icon.astro";
 ---
+
 <section class="section" id="now" tabindex="-1">
+  <SectionHeading label="04 / In Progress" title="What I’m Doing" />
   <div class="now">
-    <img src={botanical.src} width={botanical.width} height={botanical.height} alt="" loading="lazy" />
-    <SectionHeading label="04 / In Progress" title="What I’m Doing" />
+    <img
+      src={botanical.src}
+      width={botanical.width}
+      height={botanical.height}
+      alt=""
+      loading="lazy"
+    />
     <ul class="rows">
       {now.entries.map(({ icon, title, description }) => (
         <li>
-          <span class="tile"><Icon name={icon} /></span>
-          <div><strong>{title}</strong><small>{description}</small></div>
+          <span class="tile">
+            <Icon name={icon} />
+          </span>
+          <div>
+            <strong>{title}</strong>
+            <small>{description}</small>
+          </div>
         </li>
       ))}
     </ul>
-    <small>更新 <time datetime={now.updated}>{now.updatedLabel}</time></small>
+    <small>
+      更新 <time datetime={now.updated}>{now.updatedLabel}</time>
+    </small>
   </div>
 </section>
