@@ -9,19 +9,22 @@ function trackLocation(selector: string) {
   });
   if (!sections.length) return;
 
+  // 保持するのは、アンカー移動直後に優先するリンク先。
+  let preferredAnchor = window.location.hash;
+
   const update = () => {
     // 表示領域がページ最下部に到達したか判定（ページ末尾まで残り4px以内なら、最下部と判定）
     const atEnd = window.scrollY > 0
       && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
     // 短いセクションはアンカー移動時にページ末尾で止まる場合がある。
     const anchorAtEnd = atEnd ? sections.find((section) => {
-      if (`#${section.id}` !== window.location.hash) return false;
+      if (`#${section.id}` !== preferredAnchor) return false;
       const { top, bottom } = section.getBoundingClientRect();
       return bottom > 0 && top < window.innerHeight;
     }) : undefined;
 
-    // ページ最下部では表示中のアンカー先を優先し、それ以外は最後のセクションを取得
-    // それ以外なら、画面上端から35％以内に到達した最後のセクションを取得
+    // 末尾では優先中のアンカー先か、最後のセクションを選ぶ。
+    // 途中では画面上端から35％のラインで現在地を判定する。
     const activationLine = window.innerHeight * 0.35;
     const current = atEnd ? anchorAtEnd ?? sections.at(-1) : sections.findLast((section) =>
       section.getBoundingClientRect().top <= activationLine);
@@ -43,9 +46,56 @@ function trackLocation(selector: string) {
     });
   };
 
+  // 末尾ではさらにスクロールしようとしても scroll が発生しない。
+  const releaseAnchor = () => {
+    if (!preferredAnchor) return;
+    preferredAnchor = '';
+    scheduleUpdate();
+  };
+
+  for (const link of links) {
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // 同じアンカーを選び直したときは hashchange が発生しない。
+      preferredAnchor = link.hash;
+      scheduleUpdate();
+    });
+  }
+
+  window.addEventListener('wheel', (event) => {
+    if (event.deltaY !== 0 && !event.ctrlKey && !event.shiftKey) releaseAnchor();
+  }, { passive: true });
+
+  let touchStart: { x: number; y: number } | undefined;
+  window.addEventListener('touchstart', (event) => {
+    const touch = event.touches[0];
+    touchStart = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : undefined;
+  }, { passive: true });
+  window.addEventListener('touchmove', (event) => {
+    if (!touchStart || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const deltaX = Math.abs(touch.clientX - touchStart.x);
+    const deltaY = Math.abs(touch.clientY - touchStart.y);
+    if (deltaY >= 8 && deltaY > deltaX) releaseAnchor();
+  }, { passive: true });
+
+  const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+  window.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.altKey || event.metaKey || !scrollKeys.has(event.key)) return;
+    const target = event.target;
+    if (target instanceof HTMLElement) {
+      if (target.isContentEditable || target.closest('input, textarea, select')) return;
+      if (event.key === ' ' && target.closest('button, summary')) return;
+    }
+    releaseAnchor();
+  });
+
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
-  window.addEventListener('hashchange', scheduleUpdate);
+  window.addEventListener('hashchange', () => {
+    preferredAnchor = window.location.hash;
+    scheduleUpdate();
+  });
   document.fonts.ready.then(scheduleUpdate);
   update();
 }
