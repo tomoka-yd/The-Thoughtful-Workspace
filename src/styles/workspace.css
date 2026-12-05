@@ -340,7 +340,7 @@ summary:focus-visible {
 .tag {
   display: inline-block;
   border-radius: var(--radius-tag);
-  background: var(--wash);
+  background: var(--tag-bg);
   color: #3e5139;
   padding: 0.1875rem var(--space-8);
   font: 500 var(--text-mono)/1.55 var(--mono);
