@@ -1,8 +1,7 @@
 ---
-interface Props { label?: string; title: string; italic?: boolean }
-const { label, title, italic } = Astro.props;
+interface Props { title: string; italic?: boolean }
+const { title, italic } = Astro.props;
 ---
 <header>
-  {label && <p class="eyebrow">{label}</p>}
   <h2>{italic ? <em>{title}</em> : title}</h2>
 </header>

@@ -4,12 +4,16 @@ import { profile } from '../../data/profile';
 ---
 <section class="hero" id="home" tabindex="-1" aria-labelledby="hero-title">
   <div class="hero-inner">
-    <p class="eyebrow">From research to development</p>
     <img class="sprig" src={botanical.src} width={botanical.width} height={botanical.height} alt="" />
-    <h1 id="hero-title" lang="en"><em>Hello,</em><br />I’m {profile.name}.</h1>
-    <p class="statement">{profile.statement[0]}<br />{profile.statement[1]}</p>
-    <p class="lede">{profile.introduction}</p>
-    <a class="btn" href="#works">View Projects <span class="arrow" aria-hidden="true">↗</span></a>
-    <p class="keywords" lang="en">Research × Technology × Usability</p>
+    <h1 id="hero-title" lang="en">{profile.siteName}.</h1>
+    <h2 class="statement">研究経験と開発活動の記録</h2>
+    <div class="lede">
+      <p>研究現場での業務改善を通じて、情報を整理し、使いやすい仕組みを考えることに面白さを感じてきました。</p>
+      <p>ここでは、これまでの経験や Web 制作、現在取り組んでいる個人開発について紹介しています。</p>
+    </div>
+    <div class="hero-links">
+      <a class="btn" href="#works">View Works <span aria-hidden="true">→</span></a>
+      <a class="textlink" href="#about">About Me <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>

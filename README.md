@@ -24,7 +24,7 @@ npm run preview
 | `src/layouts/`                                | HTML共通枠とプロジェクト詳細の共通枠                         |
 | `src/components/`                             | ナビ、セクション、作品カード、共通UI                     |
 | `src/content.config.ts`、`src/content/works/` | 作品の型とMarkdownデータ                                 |
-| `src/data/`                                   | プロフィール、Skills、Now、連絡先                        |
+| `src/data/`                                   | プロフィール、Skills、連絡先                        |
 | `src/styles/`                                 | トークン、リセット、文字組み、Workから移植したレイアウト |
 | `src/assets/`、`public/`                      | ビルドで処理する画像と公開用ファイル                     |
 | `docs/design/`                                | 統合設計メモとWorkプロトタイプ一式                       |
@@ -32,7 +32,7 @@ npm run preview
 ## 更新方法
 
 - **作品を追加** — `src/content/works/` 内の既存ファイルを参考に、英小文字とハイフンのファイル名でMarkdownを作ります。`order` が表示順、`featured` が代表カード、既定ではカードに掲載されます。詳細を公開する場合は `detail: project-detail` を設定します。ファイル名が詳細URLになり、Markdown本文を1カラムで表示します。現在はLabFlowの詳細を掲載しています。最後に型チェックとビルドを実行します。
-- **プロフィール・Skills・Now** — `src/data/profile.ts`、`skills.ts`、`now.ts` を編集します。Nowの `updated` は年月（YYYY-MM）、`updatedLabel` は表示文字列です。
+- **プロフィール・Skills** — `src/data/profile.ts` と `src/data/skills.ts` を編集します。「現在の取り組み」は `src/components/sections/About.astro` の末尾にあります。
 - **作品画像** — 画像を `src/assets/` に入れ、Markdownの `cover` に相対パス、`coverAlt` に画像の内容を記載します。実画像へ差し替えたら `coverCaption` を更新または削除します。Aboutのイラストは `About.astro` の画像importとキャプションを更新します。
 - **外部リンク** — 作品はMarkdownの `demo`（Demo）、`website`（Website）、`github`（GitHub）、公開予定でURLが未確定の場合は `plannedLinks: [demo, github]` のように種別を指定すると「準備中」と表示されます。URLを設定すると公開リンクになり、どちらの指定もなければ非表示です。本人の連絡先は `src/data/links.ts` の `href` に設定します。Emailには `mailto:` を使用できます。
 

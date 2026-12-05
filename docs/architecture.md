@@ -15,7 +15,7 @@ Markdown frontmatter → glob loader → Zod schema → getCollection()
 Markdown本文 → render() → Content → slot → 詳細ページのHTML
 ```
 
-作品カードと詳細には同じ `CollectionEntry<'works'>` を渡します。画像・リンク・タグはそれぞれ表示コンポーネントで共有します。プロフィール・Skills・Now・連絡先は `src/data/` に集約しています。
+作品カードと詳細には同じ `CollectionEntry<'works'>` を渡します。画像・リンク・タグはそれぞれ表示コンポーネントで共有します。プロフィール・Skills・連絡先のデータは `src/data/` にあります。現況はAbout末尾に掲載します。
 
 ## CSSとブラウザでの処理
 
