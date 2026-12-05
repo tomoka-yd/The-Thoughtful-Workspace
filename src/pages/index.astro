@@ -14,7 +14,7 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
 ---
 <BaseLayout title={profile.siteName} description={profile.introduction}>
   <Hero />
-  <div class="wrap">
+  <div class="wrap home-sections">
     <Works {works} />
     <About />
     <Skills />
@@ -22,3 +22,9 @@ const works = (await getCollection('works')).sort((a, b) => a.data.order - b.dat
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+  .home-sections {
+    --max: 1040px;
+  }
+</style>
