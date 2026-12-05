@@ -21,9 +21,10 @@ function trackLocation(selector: string) {
     }) : undefined;
 
     // ページ最下部では表示中のアンカー先を優先し、それ以外は最後のセクションを取得
-    // それ以外なら、画面上端から125px以内に到達した最後のセクションを取得
+    // それ以外なら、画面上端から35％以内に到達した最後のセクションを取得
+    const activationLine = window.innerHeight * 0.35;
     const current = atEnd ? anchorAtEnd ?? sections.at(-1) : sections.findLast((section) =>
-      section.getBoundingClientRect().top <= 125);
+      section.getBoundingClientRect().top <= activationLine);
     for (const link of links) {
       if (link.hash === `#${(current ?? sections[0]).id}`) {
         link.setAttribute('aria-current', 'location');
