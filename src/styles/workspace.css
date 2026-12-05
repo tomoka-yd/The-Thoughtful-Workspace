@@ -112,15 +112,7 @@ summary:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.rail-links {
-  display: flex;
-  gap: var(--space-16);
-  margin: var(--space-36) var(--space-13);
-  color: var(--brown-dark);
-}
-.rail-links span {
-  display: inline-flex;
-}
+
 .bar {
   display: none;
 }
@@ -219,9 +211,11 @@ summary:focus-visible {
   text-decoration: none;
   font-weight: 650;
   font-size: var(--text-sm);
+  transition: background-color var(--drawer-duration) var(--motion-ease);
 }
 .btn:hover {
   background: var(--brown-dark);
+  transition: background-color var(--drawer-duration) var(--motion-ease);
   color: white;
 }
 .btn:active {
@@ -234,6 +228,9 @@ summary:focus-visible {
   min-block-size: var(--target-size);
   font-size: var(--text-sm);
   font-weight: 650;
+}
+.hero-links a:hover .arrow {
+  transform: translate(2px, 0);
 }
 .section {
   padding-block: var(--space-section-top) var(--space-section-bottom);
@@ -348,7 +345,7 @@ summary:focus-visible {
 .tag {
   display: inline-block;
   border-radius: var(--radius-tag);
-  background: var(--wash);
+  background: var(--tag-bg);
   color: #3e5139;
   padding: 0.1875rem var(--space-8);
   font: 500 var(--text-mono)/1.55 var(--mono);
@@ -471,11 +468,15 @@ summary:focus-visible {
 }
 .skill h3 {
   font: inherit;
-  font-weight: 700;
+  font-size: var(--text-subhead);
+  font-weight: 750;
   letter-spacing: normal;
 }
 .skill .tags {
   margin: 0;
+}
+.skill .tag {
+  font-size: var(--text-note);
 }
 .links-grid {
   display: grid;

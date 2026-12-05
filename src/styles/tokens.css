@@ -1,15 +1,4 @@
 :root {
-  --base: #f7f5f0;
-  --surface: #fff;
-  --ink: #38332f;
-  --brown: #856b57;
-  --brown-dark: #694e39;
-  --muted: #756c64;
-  --line: #e7e1d8;
-  --rule: #cabcaa;
-  --sage: #a5b29d;
-  --deep: #53684c;
-  --wash: #e9edde;
   --rail: 248px;
   --max: 1104px;
   --serif: "Cormorant Garamond",Georgia,"Times New Roman",serif;
@@ -34,6 +23,22 @@
   --space-section-bottom: 3.4375rem;
   --space-section-top-mobile: 2.0625rem;
   --space-section-bottom-mobile: 2.3125rem;
+
+  /* 基本カラー */
+  --base: #f7f5f0;
+  --surface: #fff;
+  --ink: #38332f;
+  --brown: #856b57;
+  --brown-dark: #694e39;
+  --muted: #756c64;
+  --line: #e7e1d8;
+  --rule: #cabcaa;
+  --sage: #a5b29d;
+  --deep: #53684c;
+  --wash: #e9edde;
+
+  /* 用途別カラー */
+  --tag-bg: color-mix(in srgb, var(--wash) 60%, var(--sage));
 
   /* Typography */
   --text-2xs: 0.5rem;
