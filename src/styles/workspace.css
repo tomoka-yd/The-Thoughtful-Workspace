@@ -466,11 +466,15 @@ summary:focus-visible {
 }
 .skill h3 {
   font: inherit;
-  font-weight: 700;
+  font-size: var(--text-subhead);
+  font-weight: 750;
   letter-spacing: normal;
 }
 .skill .tags {
   margin: 0;
+}
+.skill .tag {
+  font-size: var(--text-note);
 }
 .links-grid {
   display: grid;
