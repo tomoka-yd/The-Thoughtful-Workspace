@@ -1,28 +1,36 @@
 ---
-import Icon from '../common/Icon.astro';
-import { links } from '../../data/links';
+import Icon from "../common/Icon.astro";
+import { links } from "../../data/links";
 
-interface Props { projectDetail: boolean }
+interface Props {
+  projectDetail: boolean;
+}
 const { projectDetail } = Astro.props;
 const sections = [
-  ['home', 'Home'], ['works', 'Works'], ['about', 'About'],
-  ['skills', 'Skills'], ['links', 'Links'],
+  ["home", "Home"],
+  ["works", "Works"],
+  ["about", "About"],
+  ["skills", "Skills"],
+  ["links", "Links"],
 ] as const;
 ---
+
 <nav class="nav" aria-label="サイト内ナビゲーション">
   {sections.map(([id, label]) => (
     <a
-      href={`${projectDetail ? import.meta.env.BASE_URL : ''}#${id}`}
-      aria-current={id === (projectDetail ? 'works' : 'home') ? 'location' : undefined}
-      data-home-nav={projectDetail ? undefined : ''}
-    >
-      <Icon name={id} />{label}
+      href={`${projectDetail ? import.meta.env.BASE_URL : ""}#${id}`}
+      aria-current={id === (projectDetail ? "works" : "home") ? "location" : undefined}
+      data-home-nav={projectDetail ? undefined : ""}>
+      <Icon name={id} />
+      {label}
     </a>
   ))}
 </nav>
 <div class="rail-links">
   {links.map(({ name, icon, href }) => (
-    <a href={href ?? `${projectDetail ? import.meta.env.BASE_URL : ''}#links`} aria-label={href ? name : `${name}の掲載状況`}>
+    <a
+      href={href ?? `${projectDetail ? import.meta.env.BASE_URL : ""}#links`}
+      aria-label={href ? name : `${name}の掲載状況`}>
       <Icon name={icon} />
     </a>
   ))}
