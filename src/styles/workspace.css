@@ -211,9 +211,11 @@ summary:focus-visible {
   text-decoration: none;
   font-weight: 650;
   font-size: var(--text-sm);
+  transition: background-color var(--drawer-duration) var(--motion-ease);
 }
 .btn:hover {
   background: var(--brown-dark);
+  transition: background-color var(--drawer-duration) var(--motion-ease);
   color: white;
 }
 .btn:active {
