@@ -3,7 +3,6 @@
 // import notebook from "../../assets/notebook.svg";
 import { profile } from "../../data/profile";
 import SectionHeading from "../common/SectionHeading.astro";
-import Icon from "../common/Icon.astro";
 ---
 
 <section class="section" id="about" tabindex="-1">
@@ -15,7 +14,7 @@ import Icon from "../common/Icon.astro";
         <figcaption>イメージイラスト・仮</figcaption>
       </figure> -->
       <div class="about-intro">
-        <p class="subhead">研究現場から、開発へ。</p>
+        <h3 class="subhead">研究現場から、開発へ。</h3>
         <div>
           <p>{profile.about1}</p>
           <p>{profile.about2}</p>
@@ -26,22 +25,9 @@ import Icon from "../common/Icon.astro";
           <p>{profile.webExperience2}</p>
         </div>
       </div>
-      <ul class="rows">
-        {profile.strengths.map(({ icon, title, description }) => (
-          <li>
-            <span class="tile">
-              <Icon name={icon} />
-            </span>
-            <div>
-              <strong>{title}</strong>
-              <small>{description}</small>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div>
+      <div class="about-current">
         <h3 class="subhead">現在の取り組み</h3>
-        <p>現在は実験管理アプリ「LabFlow」の開発を中心に、Linux やモダン CSS の学習にも取り組んでいます。</p>
+        <p>{profile.currentActivities}</p>
       </div>
     </div>
   </div>

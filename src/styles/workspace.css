@@ -397,8 +397,10 @@ summary:focus-visible {
 .about {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-27);
+  gap: var(--space-36);
   align-items: center;
+  max-inline-size: 51em;
+  margin-top: 1rem;
 }
 /* @container about (width >= 50rem) {
   .about {
@@ -411,7 +413,6 @@ summary:focus-visible {
   grid-template-areas:
     "image"
     "intro"
-    "strengths";
   gap: var(--space-36);
   align-items: start;
 }
@@ -420,7 +421,6 @@ summary:focus-visible {
     grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
     grid-template-areas:
       "image intro"
-      "strengths strengths";
   }
 }
 @container about (inline-size >= 56rem) {
@@ -428,65 +428,24 @@ summary:focus-visible {
     grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
     grid-template-areas:
       "image intro"
-      "image strengths";
   }
 } */
 /* .about .art {
   grid-area: image;
   aspect-ratio: 1.16;
 } */
-/* .about .rows {
-  grid-area: strengths;
-  } */
-.about-intro {
+.about-intro,
+.about-current {
   display: flex;
   flex-direction: column;
   gap: var(--space-20);
+  text-align: justify;
   /* grid-area: intro; */
 }
 .subhead {
+  font-family: var(--sans);
   font-weight: 750;
   font-size: var(--text-subhead);
-  margin-bottom: var(--space-6);
-}
-.rows {
-  list-style: none;
-  margin: var(--space-15) 0 0;
-  padding: 0;
-}
-.rows li {
-  display: flex;
-  gap: var(--space-12);
-  align-items: center;
-  padding: var(--space-10) 0;
-  border-top: 1px solid var(--line);
-}
-@container about (width >= 60rem) {
-  .rows {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-27);
-    align-items: start;
-  }
-
-  .rows li {
-    flex-direction: column;
-    align-items: start;
-  }
-}
-.rows strong,
-.rows small {
-  display: block;
-}
-.tile {
-  display: grid;
-  place-items: center;
-  inline-size: 2.625rem;
-  block-size: 2.5rem;
-  background: var(--wash);
-  color: var(--deep);
-  border-radius: var(--radius-control);
-  flex: none;
 }
 .skill {
   display: grid;
