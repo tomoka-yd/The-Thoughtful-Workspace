@@ -113,9 +113,6 @@ summary:focus-visible {
   stroke-linejoin: round;
 }
 
-.rail-links span {
-  display: inline-flex;
-}
 .bar {
   display: none;
 }
