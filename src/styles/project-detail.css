@@ -6,10 +6,11 @@
   margin-top: var(--space-16);
 }
 .project-head .statement {
-  font-size: var(--text-lead);
+  font-size: clamp(1rem, 0.875rem + 0.45vw, var(--text-lead));
   margin-top: var(--space-8);
 }
 .project-head h1 {
+  font-size: clamp(2.5rem, 1.25rem + 4vw, 5.625rem);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -316,9 +317,6 @@
   .project-head .eyebrow {
     margin-top: 0.4375rem;
   }
-  .project-head .statement {
-    font-size: var(--text-body);
-  }
   .project-cover {
     margin-block-start: var(--space-15);
     aspect-ratio: 1.62;
@@ -342,9 +340,6 @@
   }
   .project-body {
     padding-top: 1.125rem;
-  }
-  .project-head h1 {
-    font-size: var(--text-project-title-mobile);
   }
   .project-prose h2:not(:first-child) {
     margin-block-start: calc(var(--space-section-bottom-mobile) + var(--space-12));
