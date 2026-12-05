@@ -11,7 +11,7 @@ import Icon from '../common/Icon.astro';
       <Icon name={icon} />
         <div>
           {href
-            ? <a class="external-link-label" href={href}><strong>{name}</strong>{' '}<span class="arrow" aria-hidden="true">↗</span></a>
+            ? <a class="link-label" href={href}><strong>{name}</strong>{' '}<span class="arrow" aria-hidden="true">↗</span></a>
             : <strong>{name}</strong>}
           <small>{description}{!href && '（公開先未設定）'}</small>
         </div>

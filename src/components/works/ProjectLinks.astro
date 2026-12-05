@@ -24,19 +24,13 @@ const visibleExternalLinks = externalLinks.filter(
   <div class="actions">
     {projectDetailHref && (
       <a class="textlink" href={projectDetailHref} aria-label={`${title} — View Project`}>
-        View Project{" "}
-        <span class="arrow" aria-hidden="true">
-          ↗
-        </span>
+        <span class="link-label">View Project{" "}<span class="arrow" aria-hidden="true">↗</span></span>
       </a>
     )}
     {visibleExternalLinks.map(({ label, href }) =>
       href ? (
         <a class="textlink" href={href} aria-label={`${title} — ${label}`}>
-          {label}{" "}
-          <span class="arrow" aria-hidden="true">
-            ↗
-          </span>
+          <span class={onDetailPage ? "project-link-content" : "link-label"}>{label}{" "}<span class="arrow" aria-hidden="true">↗</span></span>
         </a>
       ) : (
         <span class="pending">{label}（準備中）</span>
@@ -45,6 +39,10 @@ const visibleExternalLinks = externalLinks.filter(
   </div>
 )}
 <style>
+  .project-link-content {
+    display: contents;
+  }
+
   .pending {
     color: var(--muted);
     font-size: var(--text-note);

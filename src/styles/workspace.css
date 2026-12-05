@@ -227,6 +227,9 @@ summary:focus-visible {
   font-size: var(--text-sm);
   font-weight: 650;
 }
+.hero-links a:hover .arrow {
+  transform: translate(2px, 0);
+}
 .section {
   padding-block: var(--space-section-top) var(--space-section-bottom);
   border-top: 1px solid var(--rule);

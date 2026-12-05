@@ -37,7 +37,10 @@
   .card:hover {
     border-color: var(--sage);
   }
-  .external-link-label {
+  .textlink:has(> .link-label) {
+    text-decoration: none;
+  }
+  .link-label {
     display: inline-block;
     border-block-end: 1px solid currentColor;
     text-decoration: none;
