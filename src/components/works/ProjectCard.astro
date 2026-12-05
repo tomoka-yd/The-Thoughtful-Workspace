@@ -12,17 +12,21 @@ const { featured, title, category, summary, role, developmentMethod, stack } = w
   <div class="card-layout">
     <ProjectCover {work} />
     <div class="card-copy">
-      <p class="eyebrow">{`${category}`}</p>
-      <h3>{title}</h3>
-      <p>{summary}</p>
-      <p class="role">
-        <span>担当：</span><span>{role}</span>
-      </p>
-      {developmentMethod && (
+      <div class="card-intro">
+        <p class="eyebrow">{category}</p>
+        <h3>{title}</h3>
+        <p>{summary}</p>
+      </div>
+      <div class="card-credits">
         <p class="role">
-          <span>開発方法：</span><span>{developmentMethod}</span>
+          <span>担当：</span><span>{role}</span>
         </p>
-      )}
+        {developmentMethod && (
+          <p class="role">
+            <span>開発方法：</span><span>{developmentMethod}</span>
+          </p>
+        )}
+      </div>
       <TechTags items={stack} />
       {!featured && <ProjectLinks {work} />}
     </div>
@@ -31,4 +35,53 @@ const { featured, title, category, summary, role, developmentMethod, stack } = w
 </article>
 <style>
   .card-copy { min-inline-size: 0; overflow-wrap: anywhere; }
+
+  .card-intro,
+  .card-credits {
+    display: contents;
+  }
+
+  @media (640px <= width < 960px) {
+    .feature .card-copy {
+      display: contents;
+    }
+
+    .feature .card-layout {
+      grid-template-areas:
+        "cover intro"
+        "cover tags"
+        "credits credits";
+    }
+
+    .feature .card-layout > :global(.art) {
+      grid-area: cover;
+    }
+
+    .feature .card-intro,
+    .feature .card-credits {
+      display: block;
+      min-inline-size: 0;
+    }
+
+    .feature .card-intro {
+      grid-area: intro;
+      align-self: end;
+    }
+
+    .feature .card-copy > :global(.tags) {
+      grid-area: tags;
+      align-self: start;
+      margin-block: 0;
+    }
+
+    .feature .card-credits {
+      grid-area: credits;
+      padding-block-start: var(--space-8);
+      border-block-start: 1px solid var(--line);
+    }
+
+    .feature .card-credits > .role:first-child {
+      margin-block-start: 0;
+    }
+  }
 </style>
