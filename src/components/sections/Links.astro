@@ -8,7 +8,7 @@ import Icon from '../common/Icon.astro';
   <div class="links-grid">
     {links.map(({ icon, name, href, description }) => (
       <div class="contact">
-        <Icon name={icon} />
+      <Icon name={icon} />
         <div>
           {href
             ? <a href={href}><strong>{name}</strong>{' '}<span class="arrow" aria-hidden="true">↗</span></a>
