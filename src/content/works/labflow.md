@@ -1,13 +1,14 @@
 ---
 title: LabFlow
-summary: 研究現場のための実験管理アプリ。実験の計画・記録・管理を、シンプルに使いやすく。
+summary: 実験の計画や記録がExcelや複数のファイルに分かれていた経験から、実験情報をひとつの画面で確認できるアプリを開発しています。
 order: 1
 featured: true
 detail: project-detail
 category: Application
 type: 個人開発
 status: 開発中
-role: 実験管理アプリの個人開発
+role: 要件定義、機能・データ設計、実装、動作確認
+developmentMethod: 生成AIによる学習・実装支援を活用した個人開発
 stack: [React, TypeScript, Vite]
 cover: ../../assets/labflow-device.svg
 coverAlt: LabFlowの開発中を示すPCモックアップ

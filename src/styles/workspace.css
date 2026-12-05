@@ -243,6 +243,7 @@ summary:focus-visible {
   margin-bottom: 1.5625rem;
 }
 .cards {
+  container: works-grid / inline-size;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-16);
@@ -276,21 +277,23 @@ summary:focus-visible {
   line-height: 1.7;
 }
 .card .role {
+  display: flex;
+  flex-wrap: wrap;
   margin-top: var(--space-6);
   font-size: var(--text-meta);
   color: var(--muted);
 }
+.card .role > span + span {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
 .card.feature {
   grid-column: 1/-1;
+  justify-self: center;
+  inline-size: 100%;
+  max-inline-size: var(--featured-card-max, 620px);
   padding: var(--space-20);
 }
-.feature h3 {
-  font-size: var(--text-featured);
-}
-.feature p {
-  font-size: var(--text-body);
-}
-/* 幅はカードの内寸。狭い場合は画像と本文を同じ列に置く。 */
 @media (width >= 640px) {
   @container project-card (inline-size >= 28rem) {
     .card:not(.feature) .art {
@@ -298,12 +301,40 @@ summary:focus-visible {
     }
   }
 }
-@container project-card (inline-size >= 52rem) {
-  .card.feature .card-layout {
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-27);
+/* カードの内幅に合わせて、紹介文のまとまりに余白を足す。 */
+.card.feature .card-copy {
+  --featured-copy-space: clamp(0px, calc(3cqi - 1rem), var(--space-12));
+}
+.card.feature h3 {
+  margin-block-end: calc(var(--space-8) + var(--featured-copy-space));
+}
+.card.feature .role {
+  margin-block-start: calc(var(--space-6) + var(--featured-copy-space));
+}
+.card .role + .role {
+  margin-block-start: var(--space-6);
+}
+.card.feature .tags {
+  margin-block-start: calc(var(--space-12) + var(--featured-copy-space));
+}
+/* タブレットではサイドバーが出るまで横並びを維持する。 */
+@media (640px <= width < 960px) {
+  .card.feature {
+    --featured-card-max: none;
+    --featured-card-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* サイドバー表示後は、内幅42remと左右の余白・罫線を確保できるかで判定する。 */
+@container works-grid (inline-size >= calc(44.5rem + 2px)) {
+  .card.feature {
+    --featured-card-max: none;
+    --featured-card-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.card.feature .card-layout {
+  grid-template-columns: var(--featured-card-columns, minmax(0, 1fr));
+  align-items: center;
+  column-gap: var(--space-27);
 }
 .card a:hover {
   text-decoration-thickness: 2px;
@@ -664,14 +695,8 @@ body:has(dialog[open]) {
   .card:not(.feature) {
     padding: 0.6875rem;
   }
-  .card.feature h3 {
-    font-size: var(--text-featured-mobile);
-  }
   .card h3 {
     font-size: var(--text-card-mobile);
-  }
-  .card.feature p {
-    font-size: var(--text-compact);
   }
   .card .eyebrow {
     margin-bottom: 0.3125rem;
