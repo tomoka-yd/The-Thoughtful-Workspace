@@ -57,9 +57,13 @@
 }
 .project-body {
   padding-block: 2rem 2.8125rem;
+  margin-inline: auto;
+  max-width: 840px;
+  width: 100%;
+
 }
 .project-return {
-  margin-block-start: 1rem;
+  margin-block-end: 1rem;
 }
 
 /* Project content */
@@ -186,8 +190,8 @@
       inline-size: var(--project-step-size);
       block-size: var(--project-step-size);
       border-radius: 50%;
-      background: var(--wash);
-      color: var(--deep);
+      background: var(--tag-bg);
+      color: #3e5139;
       font: 600 var(--text-note)/1 var(--mono);
     }
 
