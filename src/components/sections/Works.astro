@@ -7,7 +7,7 @@ interface Props { works: CollectionEntry<'works'>[] }
 const { works } = Astro.props;
 ---
 <section class="section" id="works" tabindex="-1">
-  <SectionHeading label="01 / Projects" title="Selected Works" italic />
+  <SectionHeading title="Selected Works" italic />
   <div class="cards">
     {works.map((work) => <ProjectCard {work} />)}
   </div>

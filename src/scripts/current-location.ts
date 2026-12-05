@@ -13,9 +13,16 @@ function trackLocation(selector: string) {
     // 表示領域がページ最下部に到達したか判定（ページ末尾まで残り4px以内なら、最下部と判定）
     const atEnd = window.scrollY > 0
       && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-    // ページ最下部なら配列の最後のセクションを取得
+    // 短いセクションはアンカー移動時にページ末尾で止まる場合がある。
+    const anchorAtEnd = atEnd ? sections.find((section) => {
+      if (`#${section.id}` !== window.location.hash) return false;
+      const { top, bottom } = section.getBoundingClientRect();
+      return bottom > 0 && top < window.innerHeight;
+    }) : undefined;
+
+    // ページ最下部では表示中のアンカー先を優先し、それ以外は最後のセクションを取得
     // それ以外なら、画面上端から125px以内に到達した最後のセクションを取得
-    const current = atEnd ? sections.at(-1) : sections.findLast((section) =>
+    const current = atEnd ? anchorAtEnd ?? sections.at(-1) : sections.findLast((section) =>
       section.getBoundingClientRect().top <= 125);
     for (const link of links) {
       if (link.hash === `#${(current ?? sections[0]).id}`) {

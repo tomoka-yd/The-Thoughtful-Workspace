@@ -2,7 +2,6 @@ export const profile = {
   name: "Tomoka Takahashi",
   siteName: "The Thoughtful Workspace",
   role: "DEVELOPER",
-  statement: ["情報を整理して、", "使いやすい仕組みにする。"],
   introduction:
     "研究現場で培った課題発見力と業務改善の経験を活かし、ソフトウェア開発に取り組んでいます。",
   about1:
