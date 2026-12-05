@@ -14,13 +14,6 @@ export const profile = {
     "Web制作では、WordPressを使用した実務テストに合格し、有償のLP制作トライアルを経験しました。",
   webExperience2:
     "現在はReact・TypeScriptを用いて、研究現場での経験をもとに実験管理アプリ「LabFlow」を開発しています。",
-  strengths: [
-    { icon: "search", title: "課題発見", description: "実験環境や作業手順の改善" },
-    {
-      icon: "skills",
-      title: "情報整理",
-      description: "Excelを活用した約150種類の試薬・備品の在庫管理",
-    },
-    { icon: "links", title: "業務改善", description: "実験データの解析・グラフ作成の効率化" },
-  ],
+  currentActivities:
+    "現在は実験管理アプリ「LabFlow」の開発を中心に、LinuxやモダンCSSの学習にも取り組んでいます。",
 } as const;
