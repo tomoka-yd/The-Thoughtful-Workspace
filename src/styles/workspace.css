@@ -112,12 +112,7 @@ summary:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.rail-links {
-  display: flex;
-  gap: var(--space-16);
-  margin: var(--space-36) var(--space-13);
-  color: var(--brown-dark);
-}
+
 .rail-links span {
   display: inline-flex;
 }
