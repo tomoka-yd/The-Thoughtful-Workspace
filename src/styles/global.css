@@ -1,39 +1,63 @@
 @layer reset, tokens, typography, workspace;
-@import './reset.css' layer(reset);
-@import './tokens.css' layer(tokens);
-@import './typography.css' layer(typography);
-@import './workspace.css' layer(workspace);
-@import './project-detail.css' layer(workspace);
+@import "./reset.css" layer(reset);
+@import "./tokens.css" layer(tokens);
+@import "./typography.css" layer(typography);
+@import "./workspace.css" layer(workspace);
+@import "./project-detail.css" layer(workspace);
 
 @layer workspace {
   .rail-links a {
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
     min-inline-size: var(--target-size);
     min-block-size: var(--target-size);
+    inline-size: 100%;
+    font-size: var(--text-sm);
+    border-radius: 4px;
   }
-
-  .rail-links { gap: var(--space-4); margin-inline: 0; }
-  .iconbtn[hidden], .fallback-nav { display: none; }
+  .rail-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: flex-start;
+    margin: var(--space-36) var(--space-13);
+    color: var(--brown-dark);
+  }
+  .iconbtn[hidden],
+  .fallback-nav {
+    display: none;
+  }
   .card {
     box-shadow: var(--shadow-card);
     transition: border-color var(--drawer-duration) var(--motion-ease);
   }
 
-  .card:hover { border-color: var(--sage); }
+  .card:hover {
+    border-color: var(--sage);
+  }
   .arrow {
     display: inline-block;
     margin-inline-start: 0.25em;
     transition: transform var(--drawer-duration) var(--motion-ease);
   }
-  a:hover .arrow { transform: translate(2px, -2px); }
+  a:hover .arrow {
+    transform: translate(2px, -2px);
+  }
 
   @media (width < 960px) {
-    .fallback-nav { display: block; padding-inline: var(--gutter); }
-    .bar .brand { padding-block: 0.125rem; }
+    .fallback-nav {
+      display: block;
+      padding-inline: var(--gutter);
+    }
+    .bar .brand {
+      padding-block: 0.125rem;
+    }
   }
 
   @media (width < 640px) {
-    .hero h1 { font-size: var(--text-display-mobile); }
+    .hero h1 {
+      font-size: var(--text-display-mobile);
+    }
   }
 }
