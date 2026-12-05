@@ -15,12 +15,19 @@ const { featured, title, category, summary, role, developmentMethod, stack } = w
       <p class="eyebrow">{`${category}`}</p>
       <h3>{title}</h3>
       <p>{summary}</p>
-      <p class="role">{role}</p>
-      {developmentMethod && <p class="role">開発方法：{developmentMethod}</p>}
+      <p class="role">
+        <span>担当：</span><span>{role}</span>
+      </p>
+      {developmentMethod && (
+        <p class="role">
+          <span>開発方法：</span><span>{developmentMethod}</span>
+        </p>
+      )}
       <TechTags items={stack} />
-      <ProjectLinks {work} />
+      {!featured && <ProjectLinks {work} />}
     </div>
   </div>
+  {featured && <ProjectLinks {work} />}
 </article>
 <style>
   .card-copy { min-inline-size: 0; overflow-wrap: anywhere; }
