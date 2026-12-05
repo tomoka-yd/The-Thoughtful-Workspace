@@ -227,6 +227,9 @@ summary:focus-visible {
   font-size: var(--text-sm);
   font-weight: 650;
 }
+.hero-links a:hover .arrow {
+  transform: translate(2px, 0);
+}
 .section {
   padding-block: var(--space-section-top) var(--space-section-bottom);
   border-top: 1px solid var(--rule);
@@ -463,11 +466,15 @@ summary:focus-visible {
 }
 .skill h3 {
   font: inherit;
-  font-weight: 700;
+  font-size: var(--text-subhead);
+  font-weight: 750;
   letter-spacing: normal;
 }
 .skill .tags {
   margin: 0;
+}
+.skill .tag {
+  font-size: var(--text-note);
 }
 .links-grid {
   display: grid;
