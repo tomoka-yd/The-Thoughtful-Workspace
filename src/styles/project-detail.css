@@ -76,8 +76,8 @@
   font-size: var(--text-body);
   line-height: var(--body-leading);
 
-  /* 文章と表は同じ読み幅に揃え、コードと単独の画像は広く使えるようにする。 */
-  & > :not(pre, table, p:has(> img:only-child)) {
+  /* 文章・表・コードは同じ読み幅に揃え、単独の画像は広く使えるようにする。 */
+  & > :not(table, p:has(> img:only-child)) {
     max-inline-size: var(--project-prose-measure);
   }
 
@@ -134,7 +134,9 @@
     margin-block-start: var(--space-27);
 
     & > div + div {
-      margin-block-start: var(--space-27);
+      margin-block-start: var(--space-14);
+      padding-block-start: var(--space-14);
+      border-block-start: 1px solid var(--line);
     }
 
     & dt {
@@ -224,7 +226,6 @@
   }
 
   & pre {
-    max-inline-size: 52rem;
     overflow-x: auto;
     padding: var(--space-16);
     border: 1px solid var(--line);
