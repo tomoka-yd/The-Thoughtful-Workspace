@@ -60,11 +60,11 @@ AIによる設計・実装の効率化に加え、生成されたコードの理
 
 <p class="project-section-subtitle" lang="ja">技術と設計の工夫</p>
 
-### <span class="project-heading-number">01.</span> 技術選定
+### 技術選定
 
 作品情報を Markdown で管理し、静的な HTML として公開できる構成にするために Astro を採用しました。Content Collections で作品情報を検証し、一覧と詳細ページで同じデータを使います。ブラウザ側の JavaScript は、ドロワーとナビゲーションの現在地表示など、操作に必要な箇所に使っています。
 
-### <span class="project-heading-number">02.</span> AI を活用した開発フロー
+### AI を活用した開発フロー
 
 複数の AI の設計案を比較し、指示書を相互レビューしたうえで採用する案を決めました。Codex に実装を依頼する際は、作業範囲や検証方法などの共通ルールを AGENTS.md で管理しました。
 
@@ -128,42 +128,37 @@ AIによる設計・実装の効率化に加え、生成されたコードの理
 
 初回公開は、ChatGPT に手順を教えてもらいながら、自分で操作しました。
 
-### <span class="project-heading-number">03.</span> コードの理解と改善
+### コードの理解と改善
 
-About のレイアウトを例に、変更前は広いコンテナで画像を左、自己紹介と強みの一覧を右に配置していました。変更後は、自己紹介と一覧を縦に並べ、広いコンテナでは強みの一覧を3列にしています。以下は配置に関わる CSS の抜粋です。
+Hero では、水彩の植物素材の配置を試し、枝葉と文字の重なりを残す方針を決めました。背景画像の端を紙の質感になじませ、文字の後ろには半透明の紙色を重ねています。紙色の濃さは AI の支援を受けて調整し、英字タイトルは葉が透ける程度に、日本語見出しと本文の後ろは読みやすいように濃くしました。
 
-<p class="project-code-label"><strong><span lang="en">BEFORE</span> — 変更前</strong></p>
+背景には WebP 画像を使い、画面幅に応じて PC 用とスマートフォン用を切り替えています。円の輪郭は CSS で描き、画面幅に合わせて大きさと位置を調整しています。
+
+以下は紙色を切り替える CSS の抜粋です。`:has()` で本文やリンクを含むブロックを判別し、`color-mix()` で紙色と透明色の割合を変えています。
 
 ```css
-@container about
-  (inline-size >= 56rem) {
-  .about {
-    grid-template-areas:
-      "image intro"
-      "image strengths";
+.hero-text-bg {
+  --paper-opacity: 25%;
+
+  &::before {
+    /* 背景色の指定のみ抜粋 */
+    background: color-mix(
+      in srgb,
+      var(--base) var(--paper-opacity),
+      transparent
+    );
+  }
+
+  &:has(.lede) {
+    --paper-opacity: 65%;
+  }
+
+  &:has(.hero-links) {
+    --paper-opacity: 15%;
   }
 }
 ```
 
-<p class="project-code-label"><strong><span lang="en">AFTER</span> — 変更後</strong></p>
-
-```css
-.about {
-  grid-template-columns:
-    minmax(0, 1fr);
-}
-
-@container about
-  (width >= 60rem) {
-  .rows {
-    grid-template-columns:
-      minmax(0, 0.8fr)
-      minmax(0, 1fr)
-      minmax(0, 1fr);
-  }
-}
-```
-
-### <span class="project-heading-number">04.</span> 開発管理と公開
+### 開発管理と公開
 
 Git でブランチごとに変更を管理し、設計判断と実装・検証の履歴を開発記録に残しています。main ブランチへの push をきっかけに、GitHub Actions が型チェックとビルドを実行し、成功した成果物を GitHub Pages に公開します。
