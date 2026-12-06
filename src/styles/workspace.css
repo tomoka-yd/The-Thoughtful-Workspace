@@ -27,6 +27,9 @@ summary:focus-visible {
   outline: 2px solid var(--deep);
   outline-offset: 4px;
 }
+:where(main, section)[tabindex="-1"]:focus {
+  outline: none;
+}
 .skip {
   position: fixed;
   top: -100px;
@@ -258,9 +261,6 @@ summary:focus-visible {
 .section {
   padding-block: var(--space-section-top) var(--space-section-bottom);
   border-top: 1px solid var(--rule);
-}
-.section[tabindex="-1"]:focus {
-  outline: none;
 }
 .section > header {
   margin-bottom: 1.5625rem;
