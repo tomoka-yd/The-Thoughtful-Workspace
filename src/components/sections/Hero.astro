@@ -1,21 +1,53 @@
 ---
-import botanical from '../../assets/botanical.svg';
-import { profile } from '../../data/profile';
+import heroPc from "../../assets/hero-botanical-pc-v3.webp";
+import heroSp from "../../assets/hero-botanical-sp-v3.webp";
+import { profile } from "../../data/profile";
 ---
+
 <section class="hero" id="home" tabindex="-1" aria-labelledby="hero-title">
+  <picture>
+    <source
+      media="(width < 768px)"
+      srcset={heroSp.src}
+      width={heroSp.width}
+      height={heroSp.height}
+    />
+    <img src={heroPc.src} width={heroPc.width} height={heroPc.height} alt="" class="hero-image" />
+  </picture>
   <div class="hero-inner">
-    <img class="sprig" src={botanical.src} width={botanical.width} height={botanical.height} alt="" />
-    <h1 id="hero-title" lang="en">{profile.siteName}.</h1>
-    <h2 class="statement">研究経験と開発活動の記録</h2>
-    <div class="lede">
-      <p>研究現場での業務改善を通じて、情報を整理し、使いやすい仕組みを考えることに面白さを感じてきました。</p>
-      <p>ここでは、これまでの経験や Web 制作、現在取り組んでいる個人開発について紹介しています。</p>
+    <div class="hero-text-bg">
+      <h1 id="hero-title" lang="en">
+        {profile.siteName}.
+      </h1>
     </div>
-    <div class="hero-links">
-      <a class="btn" href="#works">View Works{" "}<span class="arrow" aria-hidden="true">→</span></a>
-      <a class="textlink" href="#about">
-        <span class="link-label">About Me{" "}<span class="arrow" aria-hidden="true">→</span></span>
-      </a>
+    <div class="hero-text-bg">
+      <h2 class="statement">研究経験と開発活動の記録</h2>
+      <div class="lede">
+        <p>
+          研究現場での業務改善を通じて、情報を整理し、使いやすい仕組みを考えることに面白さを感じてきました。
+        </p>
+        <p>
+          ここでは、これまでの経験や Web 制作、現在取り組んでいる個人開発について紹介しています。
+        </p>
+      </div>
+    </div>
+    <div class="hero-text-bg">
+      <div class="hero-links">
+        <a class="btn" href="#works">
+          View Works{" "}
+          <span class="arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+        <a class="textlink" href="#about">
+          <span class="link-label">
+            About Me{" "}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
