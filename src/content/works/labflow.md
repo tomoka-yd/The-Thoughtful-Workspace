@@ -12,7 +12,8 @@ developmentMethod: 生成AIによる学習・実装支援を活用した個人�
 stack: [React, TypeScript, Vite]
 cover: ../../assets/labflow-device.svg
 coverAlt: LabFlowの開発中を示すPCモックアップ
-plannedLinks: [demo, github]
+github: https://github.com/tomoka-yd/labflow
+plannedLinks: [demo]
 ---
 
 ## Overview
