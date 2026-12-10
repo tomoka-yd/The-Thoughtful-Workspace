@@ -7,6 +7,6 @@ const { work, detail = false } = Astro.props;
 const { cover, coverAlt, coverCaption } = work.data;
 ---
 <figure class:list={['art', { 'project-cover': detail }]}>
-  <Image src={cover} alt={coverAlt} loading={detail ? 'eager' : 'lazy'} />
+  <Image src={cover} alt={coverAlt} loading="eager" fetchpriority={detail ? undefined : 'low'} />
   {coverCaption && <figcaption>{coverCaption}</figcaption>}
 </figure>
