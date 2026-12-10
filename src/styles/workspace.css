@@ -502,6 +502,16 @@ summary:focus-visible {
   gap: var(--space-10);
   align-items: center;
   padding: var(--space-10) 0;
+  width: fit-content;
+}
+a.contact {
+  text-decoration: none;
+}
+.contact > .icon {
+  color: var(--ink);
+}
+.contact-copy {
+  display: inline-block;
 }
 .contact small {
   display: block;

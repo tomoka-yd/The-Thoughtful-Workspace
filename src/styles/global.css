@@ -46,6 +46,10 @@
     border-block-end: 1px solid currentColor;
     text-decoration: none;
   }
+  .link-online-name {
+    width: fit-content;
+    border-block-end: 1px solid currentColor;
+  }
   .arrow {
     display: inline-block;
     margin-inline-start: 0.25em;
@@ -53,6 +57,14 @@
   }
   a:hover .arrow {
     transform: translate(2px, -2px);
+  }
+  .link-online-description {
+    border: none;
+    transition: color var(--drawer-duration) var(--motion-ease);
+  }
+  a:hover .link-online-description {
+    color: var(--deep);
+    transition: color var(--drawer-duration) var(--motion-ease);
   }
 
   @media (width < 960px) {

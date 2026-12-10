@@ -1,21 +1,38 @@
 ---
-import { links } from '../../data/links';
-import SectionHeading from '../common/SectionHeading.astro';
-import Icon from '../common/Icon.astro';
+import { links } from "../../data/links";
+import SectionHeading from "../common/SectionHeading.astro";
+import Icon from "../common/Icon.astro";
 ---
+
 <section class="section" id="links" tabindex="-1">
   <SectionHeading title="Find Me Online" />
   <div class="links-grid">
-    {links.map(({ icon, name, href, description }) => (
-      <div class="contact">
-      <Icon name={icon} />
-        <div>
-          {href
-            ? <a class="link-label" href={href}><strong>{name}</strong>{' '}<span class="arrow" aria-hidden="true">↗</span></a>
-            : <strong>{name}</strong>}
-          <small>{description}{!href && '（公開先未設定）'}</small>
-        </div>
-      </div>
-    ))}
+    {links.map(({ icon, name, href, description }) => {
+      const Contact = href ? "a" : "div";
+
+      return (
+        <Contact class="contact" href={href}>
+          <Icon name={icon} />
+          <div>
+            {href ? (
+              <div class="contact-copy">
+                <div class="link-online-name">
+                  <strong>{name}</strong>{" "}
+                  <span class="arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+                <small class="link-online-description">{description}</small>
+              </div>
+            ) : (
+              <>
+                <strong>{name}</strong>
+                <small>（公開先未設定）</small>
+              </>
+            )}
+          </div>
+        </Contact>
+      );
+    })}
   </div>
 </section>
