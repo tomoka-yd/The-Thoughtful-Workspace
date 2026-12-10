@@ -141,3 +141,9 @@ CSS Gridで作品カードとケースを配置し、`clamp()` で見出し・�
 ## Personal Websiteカバーの表示更新
 
 - Heroの更新に合わせて、現在のトップページをChromeの1440×662pxと375×667pxで撮影した。Personal WebsiteのSVGカバーに埋め込まれたPC・スマホのWebPを差し替え、端末の枠と配置を維持した。
+
+## 印刷用CSS
+
+- 最後の `print` レイヤーで用紙余白と印刷レイアウトを指定。Worksのカバーは早期読み込みに変更し、一覧では取得優先度を下げた。
+- 変更前のChrome PDFではカードが改ページで分断された。報告されたHeroの黒化とカバーの欠落は、同じChrome環境では再現しなかった。変更後はトップ・LabFlow・Personal WebsiteをA4のPDFに出力し、白地、カバー、ナビの非表示とカード単位の改ページを確認した。
+- `npm run check` はエラー・警告・ヒント各0件。`npm run build` は3ページを生成。

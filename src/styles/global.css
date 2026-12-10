@@ -1,9 +1,10 @@
-@layer reset, tokens, typography, workspace;
+@layer reset, tokens, typography, workspace, print;
 @import "./reset.css" layer(reset);
 @import "./tokens.css" layer(tokens);
 @import "./typography.css" layer(typography);
 @import "./workspace.css" layer(workspace);
 @import "./project-detail.css" layer(workspace);
+@import "./print.css" layer(print) print;
 
 @layer workspace {
   .rail-links a {

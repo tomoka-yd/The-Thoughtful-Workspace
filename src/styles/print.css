@@ -1,0 +1,185 @@
+@page {
+  margin: 16mm;
+}
+
+body {
+  background: white;
+  color: var(--ink);
+  font-size: 10pt;
+}
+
+.rail,
+.bar,
+#mobile-drawer,
+.fallback-nav,
+.skip,
+.hero picture,
+.hero::after,
+.hero-text-bg::before,
+.hero-links,
+.project-head > .textlink,
+.project-return {
+  display: none;
+}
+
+.print-brand {
+  display: block;
+  padding-block-end: var(--space-8);
+  border-block-end: 1px solid var(--rule);
+  font: 600 12pt/1.4 var(--serif);
+}
+
+.shell {
+  margin: 0;
+}
+
+.wrap,
+.hero {
+  max-inline-size: none;
+  padding-inline: 0;
+}
+
+.hero {
+  min-block-size: 0;
+  padding-block: 8mm;
+  overflow: visible;
+}
+
+.hero h1,
+.project-head h1 {
+  font-size: 28pt;
+}
+
+.hero h1 {
+  max-inline-size: none;
+}
+
+.hero .statement {
+  font-size: 14pt;
+}
+
+.section,
+.project-head,
+.project-body {
+  padding-block: 6mm;
+}
+
+.section > header {
+  margin-block-end: var(--space-12);
+}
+
+.section h2,
+.project-prose h2 {
+  font-size: 20pt;
+}
+
+.cards {
+  display: block;
+  container-type: normal;
+}
+
+.card,
+.card.feature {
+  inline-size: 100%;
+  max-inline-size: none;
+  container-type: normal;
+  padding: 4mm 0;
+  border: 0;
+  border-block-end: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.card .card-layout,
+.card.feature .card-layout {
+  inline-size: 100%;
+  display: flex;
+  align-items: start;
+  gap: var(--space-16);
+}
+
+.card-layout > .art {
+  flex: 0 0 32%;
+  min-inline-size: 0;
+}
+
+.card-layout > .card-copy {
+  flex: 1;
+}
+
+.card h3 {
+  font-size: 16pt;
+}
+
+.art,
+.card:not(.feature) .art,
+.project-cover {
+  aspect-ratio: auto;
+  block-size: auto;
+  background: none;
+}
+
+.art img {
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+
+.project-cover {
+  max-inline-size: 125mm;
+  margin-block-start: var(--space-16);
+}
+
+.card .actions {
+  min-block-size: 0;
+}
+
+.tag {
+  padding: 0 var(--space-4);
+  background: none;
+}
+
+.card,
+.skill,
+figure,
+.project-meta,
+.project-responsibility {
+  break-inside: avoid;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.project-code-label,
+.section > header {
+  break-after: avoid;
+}
+
+p,
+li {
+  orphans: 2;
+  widows: 2;
+}
+
+.project-prose pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  color: var(--ink) !important;
+  background: white !important;
+  border: 1px solid var(--rule);
+}
+
+/* Shiki assigns syntax colors inline for the dark screen theme. */
+.project-prose pre span {
+  color: inherit !important;
+}
+
+/* Only the responsibility headers need their dark fill behind light text. */
+.project-responsibility h5 {
+  print-color-adjust: exact;
+}
