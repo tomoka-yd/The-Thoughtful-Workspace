@@ -172,6 +172,7 @@ li {
   color: var(--ink) !important;
   background: white !important;
   border: 1px solid var(--rule);
+  break-inside: avoid;
 }
 
 /* Shiki assigns syntax colors inline for the dark screen theme. */
