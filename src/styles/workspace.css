@@ -683,9 +683,6 @@ body:has(dialog[open]) {
     grid-template-columns: 1fr;
     gap: 0;
   }
-  .contact {
-    border-bottom: 1px solid var(--line);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
