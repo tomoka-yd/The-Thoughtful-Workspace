@@ -28,8 +28,8 @@ Codexは本プロジェクトにおける「実装パートナー兼技術アド
 |---|---|
 | 制作目的・実装範囲 | その都度の指示書 |
 | サイト構成・掲載内容 | 統合設計メモ |
-| 配色・余白・寸法・UI仕様 | HANDOFF.md・デザインシステム |
-| 実際の見た目・配置 | Workのデザインプロトタイプ |
+| 現行の配色・余白・寸法・UI仕様 | 最新の承認済み仕様、`docs/architecture.md`、`src/` の実装 |
+| 初期のデザイン・配置 | `docs/design/prototype/HANDOFF.md` と同ディレクトリのプロトタイプ |
 
 - ドキュメントの役割：AGENTS.md＝恒久ルール／README.md＝概要・起動・更新方法／architecture.md＝構成・データの流れ／decision-log.md＝判断理由／implementation-log.md＝実装・検証履歴／learning-log.md＝自分が学び理解したこと／backlog.md＝未実装・今後の課題／astro-learning-guide.md＝読解ガイド
 - MUST：最新の承認済み仕様を優先する。資料間の矛盾を解消できない場合は、差分・影響範囲・推奨案を提示し、本人の判断を得てから実装する
@@ -81,7 +81,7 @@ Codexは本プロジェクトにおける「実装パートナー兼技術アド
 - MUST NOT：新しい依存関係を無断で追加すること。追加が必要な場合は理由を報告し、承認を得る。発行元が明確な公式パッケージを優先する
 
 ### デザイン・CSS
-- MUST：デザイントークンは CSS Custom Properties で一元管理する。配色・寸法の基準は HANDOFF.md に従う
+- MUST：デザイントークンは CSS Custom Properties で一元管理する。現行の配色・寸法は最新の承認済み仕様と `src/styles/tokens.css` を確認する
 - SHOULD：単位は「何に連動させたいか」で選ぶ。目安：罫線・装飾＝px／フォント・基本余白＝rem／要素の文字サイズに連動する余白＝em／流動的なサイズ・余白＝clamp()／コンテナ幅連動＝cqi
 - MAY：Container Queries、Subgrid 等のモダンCSSは、保守性・可読性の向上につながる場合に採用してよい。採用した場合は理由を説明する
 - MUST NOT：学習目的だけで、適切に動作している既存実装を別技術へ書き換えること

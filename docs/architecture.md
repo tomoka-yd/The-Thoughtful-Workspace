@@ -6,6 +6,8 @@
 
 `BaseLayout.astro` はhead、ナビゲーション、スキップリンク、mainを共有します。`ProjectDetailLayout.astro` はタイトル、カバー、技術タグ、TYPE・STATUS・ROLE、公開状況に応じた導線を組み立てます。本文はslotで受け取り、1カラム内で本文幅を抑え、画像は必要に応じて広く表示します。
 
+初回表示で見出し用フォントが遅れて差し替わるのを抑えるため、`BaseLayout.astro` で Cormorant Garamond の Latin 600 normal と 600 italic の WOFF2 を preload します。
+
 ## 作品データ
 
 ```text

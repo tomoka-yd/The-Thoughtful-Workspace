@@ -147,3 +147,8 @@ CSS Gridで作品カードとケースを配置し、`clamp()` で見出し・�
 - 最後の `print` レイヤーで用紙余白と印刷レイアウトを指定。Worksのカバーは早期読み込みに変更し、一覧では取得優先度を下げた。
 - 変更前のChrome PDFではカードが改ページで分断された。報告されたHeroの黒化とカバーの欠落は、同じChrome環境では再現しなかった。変更後はトップ・LabFlow・Personal WebsiteをA4のPDFに出力し、白地、カバー、ナビの非表示とカード単位の改ページを確認した。
 - `npm run check` はエラー・警告・ヒント各0件。`npm run build` は3ページを生成。
+
+## 2026-12-13 見出しフォントの初回表示
+
+- `9137523` で Cormorant Garamond の Latin 600 normal の preload を維持し、Works 見出しで使う Latin 600 italic を追加した。未使用の Latin 500 italic の CSS import は削除した。
+- 本人が DevTools の Slow 4G・キャッシュ無効で確認し、600 italic の取得元が CSS から HTML に変わったことを記録した。日本語フォントの代替書体の寸法調整も試したが、字間の差が残ったため現行コードには採用していない。
